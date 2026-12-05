@@ -31,6 +31,7 @@ import LoadCarrierFlow from "../../commands/flows/LoadCarrierFlow";
 import TopFlow from "../../commands/flows/TopFlow";
 import PaveFlow from "../../commands/flows/PaveFlow";
 import CreateTheaterFlow from "../../commands/flows/CreateTheaterFlow";
+import TheatersFlow from "../../commands/flows/TheatersFlow";
 
 interface OutputPanelProps {
     selection: Selection;
@@ -93,6 +94,8 @@ function OutputPanel({
                 <BuyFlow />
             ) : activeCommand === "wars" ? (
                 <WarsFlow />
+            ) : activeCommand === "theaters" ? (
+                <TheatersFlow />
             ) : activeCommand === "deploy" ? (
                 <DeployFlow
                     territory={

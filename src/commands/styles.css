@@ -675,14 +675,28 @@
 .shop-item-info .shop-price > span { color: #333333; }
 .shop-item-info .shop-price .shop-resource { font-weight: 600; }
 
-.territories-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
-.territories-toolbar input, .top-flow select { min-width:180px; padding:8px; border:1px solid #999; font:inherit; }
+.territories-toolbar, .theaters-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.territories-toolbar input, .theaters-toolbar input, .top-flow select { min-width:180px; padding:8px; border:1px solid #999; font:inherit; }
 .territories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
 .territory-card { padding:12px; background:#d5d5d5; border:1px solid #999; }
 .territory-card h3 { margin:0 0 12px; font-size:15px; }
 .territory-card > div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-top:1px solid #bbb; font-size:12px; }
 .territory-card > div strong { text-align:right; overflow-wrap:anywhere; }
 .top-flow select { margin-bottom:14px; }
+
+.theaters-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.theater-card { min-width:0; padding:14px; background:#d5d5d5; border:1px solid #999; }
+.theater-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.theater-card-header h3 { min-width:0; margin:0; overflow-wrap:anywhere; }
+.theater-delete-button { flex:0 0 auto; padding:3px; background:transparent; border:0; cursor:pointer; }
+.theater-delete-button img { display:block; width:24px; height:24px; object-fit:contain; }
+.theater-delete-button:hover:not(:disabled) { opacity:.75; }
+.theater-delete-button:focus-visible { outline:2px solid #555; outline-offset:2px; }
+.theater-delete-button:disabled { opacity:.5; cursor:wait; }
+.theater-lists { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:14px; }
+.theater-lists h4 { margin:0 0 6px; font-size:13px; }
+.theater-lists ul { margin:0; padding-left:18px; overflow-wrap:anywhere; }
+.theater-lists p { margin:0; color:#555; font-size:13px; }
 
 .forces-filters { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
 .forces-filters label { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:bold; }

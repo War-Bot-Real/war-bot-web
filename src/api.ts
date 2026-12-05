@@ -213,3 +213,19 @@ export async function pave(fromTerritory: string, toTerritory: string) {
 export async function createTheater(name: string, tiles: string[]) {
     return fetchRequest(`theaters/create/${name}`, "POST", {tiles});
 }
+
+export async function getTheaters() {
+    return fetchRequest(`theaters`);
+}
+
+export async function deleteTheater(name: string) {
+    return fetchRequest(`theaters/${name}`, "DELETE");
+}
+
+export async function addToTheater(name: string, tiles: string[]) {
+    return fetchRequest(`theaters/add/${name}`, "POST", {tiles});
+}
+
+export async function removeFromTheater(name: string, tiles: string[]) {
+    return fetchRequest(`theaters/remove/${name}`, "POST", {tiles});
+}
