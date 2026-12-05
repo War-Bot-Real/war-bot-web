@@ -209,3 +209,7 @@ export async function pavePrices(territory: string) {
 export async function pave(fromTerritory: string, toTerritory: string) {
     return fetchRequest(`pave/${fromTerritory}/${toTerritory}`, "POST");
 }
+
+export async function createTheater(name: string, tiles: string[]) {
+    return fetchRequest(`theaters/create/${name}`, "POST", {tiles});
+}

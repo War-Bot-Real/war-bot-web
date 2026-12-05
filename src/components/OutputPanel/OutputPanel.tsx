@@ -30,6 +30,7 @@ import BuildFlow from "../../commands/flows/BuildFlow";
 import LoadCarrierFlow from "../../commands/flows/LoadCarrierFlow";
 import TopFlow from "../../commands/flows/TopFlow";
 import PaveFlow from "../../commands/flows/PaveFlow";
+import CreateTheaterFlow from "../../commands/flows/CreateTheaterFlow";
 
 interface OutputPanelProps {
     selection: Selection;
@@ -180,6 +181,8 @@ function OutputPanel({
                 />
             ) : activeCommand === "pave" ? (
                 <PaveFlow selection={selection} />
+            ) : activeCommand === "createtheater" ? (
+                <CreateTheaterFlow selection={selection} />
             ) : activeCommand === "army" ? (
                 <ForcesFlow domain="ground" selectedTerritory={selection?.type === "territory" ? selection.territory.name : null} />
             ) : activeCommand === "navy" ? (

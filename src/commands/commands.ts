@@ -110,6 +110,12 @@ export const commands: Command[] = [
         requiresNation: true
     },
     {
+        id: "createtheater",
+        name: "Create Theater",
+        context: "territory",
+        requiresNation: true
+    },
+    {
         id: "borders",
         name: "Borders",
         context: "territory",
