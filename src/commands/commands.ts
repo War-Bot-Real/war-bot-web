@@ -74,6 +74,12 @@ export const commands: Command[] = [
         requiresNation: false
     },
     {
+        id: "theaters",
+        name: "Theaters",
+        context: "general",
+        requiresNation: true
+    },
+    {
         id: "resign",
         name: "Resign",
         context: "general",
@@ -106,6 +112,12 @@ export const commands: Command[] = [
     {
         id: "pave",
         name: "Pave Rail",
+        context: "territory",
+        requiresNation: true
+    },
+    {
+        id: "createtheater",
+        name: "Create Theater",
         context: "territory",
         requiresNation: true
     },
