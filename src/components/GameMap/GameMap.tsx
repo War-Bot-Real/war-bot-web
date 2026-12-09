@@ -7,7 +7,8 @@ import { getMapUrl, getMapData } from "../../api";
 import { buildTerritoryLookup } from "../../map/buildTerritoryLookup";
 import { buildPoliticalMap } from "../../map/buildPoliticalMap";
 import { buildTerrainMap } from "../../map/buildTerrainMap";
-import type { TerritoryPixelLookup, Territory } from "../../types/Territory";
+import { buildResourceMap } from "../../map/buildResourceMap";
+import type { TerritoryPixelLookup, Territory, ResourceType } from "../../types/Territory";
 import type { Nation } from "../../types/Nation";
 import type { Selection } from "../../types/Selection";
 import type { MapMode } from "../MapModeBar/MapModeBar";
@@ -27,6 +28,31 @@ interface GameMapProps {
     onMapDimensions: (width: number, height: number) => void;
     mapMode: MapMode;
     gameTime: number;
+    resourceFilter?: ResourceType | null;
+}
+
+function buildMapModeImage(
+    lookup: TerritoryPixelLookup,
+    nations: Nation[],
+    selection: Selection,
+    mapData: MapData,
+    mapMode: MapMode,
+    gameTime: number,
+    resourceFilter: ResourceType | null
+): ImageData {
+    if (mapMode === "terrain") {
+        return buildTerrainMap(lookup, mapData, selection);
+    }
+
+    if (mapMode === "resources") {
+        if (resourceFilter) {
+            return buildResourceMap(lookup, selection, resourceFilter);
+        }
+
+        return new ImageData(lookup.width, lookup.height);
+    }
+
+    return buildPoliticalMap(lookup, nations, selection, gameTime);
 }
 
 function GameMap({
@@ -37,7 +63,8 @@ function GameMap({
     nationSelectMode,
     onMapDimensions,
     mapMode,
-    gameTime
+    gameTime,
+    resourceFilter = null
 }: GameMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const lookupRef = useRef<TerritoryPixelLookup | null>(null);
@@ -164,13 +191,17 @@ function GameMap({
                 /*
                  * Build the map mode images.
                  */
-                const politicalImage = buildPoliticalMap(lookup, nations, selection, gameTime);
+                const mapModeImage = buildMapModeImage(
+                    lookup,
+                    nations,
+                    selection,
+                    mapData,
+                    mapMode,
+                    gameTime,
+                    resourceFilter,
+                );
 
                 if (cancelled) return;
-
-                const terrainImage = buildTerrainMap(lookup, mapData, selection);
-
-                const mapModeImage = mapMode === "terrain" ? terrainImage : politicalImage;
 
                 const mapModeCanvas = document.createElement("canvas");
 
@@ -393,7 +424,15 @@ function GameMap({
         }
 
         const updateMapMode = () => {
-            const image = mapMode === "terrain" ? buildTerrainMap(lookup, mapData, selection) : buildPoliticalMap(lookup, nations, selection, gameTime);
+            const image = buildMapModeImage(
+                lookup,
+                nations,
+                selection,
+                mapData,
+                mapMode,
+                gameTime,
+                resourceFilter,
+            );
 
             if (cancelled) return;
 
@@ -422,7 +461,7 @@ function GameMap({
         return () => {
             cancelled = true;
         };
-    }, [selection, mapMode, status, nations, gameTime]);
+    }, [selection, mapMode, status, nations, gameTime, resourceFilter]);
 
     return (
         <div

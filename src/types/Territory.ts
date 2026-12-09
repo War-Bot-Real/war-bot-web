@@ -9,12 +9,13 @@ export interface Territory {
     integrated: number;
     area: number;
     terrain: number;
-    coal: number;
-    oil: number;
+    resources: Record<ResourceType, number>;
     devastation: number;
     rails: number | null;
     game: unknown;
 }
+
+export type ResourceType = "Oil" | "Coal" | "Iron";
 
 export interface TerritoryPixelLookup {
     width: number;

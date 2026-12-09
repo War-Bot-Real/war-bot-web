@@ -48,12 +48,12 @@ function TerritoryFlow({territory}: TerritoryFlowProps) {
 
             <p>
                 <strong>Coal:</strong>{" "}
-                {territory.coal}
+                {territory.resources['Coal']}
             </p>
 
             <p>
                 <strong>Oil:</strong>{" "}
-                {territory.oil}
+                {territory.resources['Oil']}
             </p>
 
             <p>
