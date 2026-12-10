@@ -45,6 +45,7 @@ body,
     gap: 4px;
     padding: 8px;
     box-sizing: border-box;
+    position: relative;
 }
 
 .map-mode-bar button {

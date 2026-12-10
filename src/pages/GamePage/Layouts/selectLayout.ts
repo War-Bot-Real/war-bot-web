@@ -2,7 +2,7 @@ import type { MapMode } from "../../../components/MapModeBar/MapModeBar";
 import type { Message } from "../../../types/Messages";
 import type { Nation } from "../../../types/Nation";
 import type { NotificationPopup } from "../../../types/NotificationPopup";
-import type { Territory } from "../../../types/Territory";
+import type { ResourceType, Territory } from "../../../types/Territory";
 import type { Selection } from "../../../types/Selection";
 import type { TerritoryClickModifiers } from "../../../map/selection";
 
@@ -29,6 +29,8 @@ export interface LayoutProps {
     updateMap: () => Promise<void>;
     mapMode: MapMode;
     setMapMode: (mode: MapMode) => void;
+    resourceFilter: ResourceType | null;
+    setResourceFilter: (resource: ResourceType | null) => void;
 }
 
 export const LayoutConstants = {

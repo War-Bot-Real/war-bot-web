@@ -31,7 +31,9 @@ function MobileLandscape({
     mapChanged,
     updateMap,
     mapMode,
-    setMapMode
+    setMapMode,
+    resourceFilter,
+    setResourceFilter
 }: LayoutProps) {
     const [mapDimensions, setMapDimensions] = useState({ width: 847, height: 672 });
     const [mapPanelWidth, setMapPanelWidth] = useState(600);
@@ -83,11 +85,17 @@ function MobileLandscape({
                             }
                             mapMode={mapMode}
                             gameTime={gameTime}
+                            resourceFilter={resourceFilter}
                         />
                     </div>
                 </div>
 
-                <MapModeBar mapMode={mapMode} setMapMode={setMapMode} />
+                <MapModeBar
+                    mapMode={mapMode}
+                    setMapMode={setMapMode}
+                    resourceFilter={resourceFilter}
+                    setResourceFilter={setResourceFilter}
+                />
             </section>
 
             <section className="game-section">

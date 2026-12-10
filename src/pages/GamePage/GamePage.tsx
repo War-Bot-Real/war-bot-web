@@ -15,7 +15,7 @@ import type { Nation } from "../../types/Nation";
 import type { Message } from "../../types/Messages";
 import type { Player } from "../../types/Player";
 import type { NotificationPopup } from "../../types/NotificationPopup";
-import type { Territory } from "../../types/Territory";
+import type { ResourceType, Territory } from "../../types/Territory";
 import type { TerritoryClickModifiers } from "../../map/selection";
 import { getSelectionAfterTerritoryClick } from "../../map/selection";
 import selectLayout, { LayoutConstants, type Layout } from "./Layouts/selectLayout";
@@ -43,6 +43,7 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
     const [events, setEvents] = useState<Message[]>([]);
     const [mapMode, setMapMode] = useState<MapMode>("political");
     const [layout, setLayout] = useState<Layout>();
+    const [resourceFilter, setResourceFilter] = useState<ResourceType | null>(null);
 
     const { territories, nations, gameTime, mapChanged, updateMap } = useMapData();
 
@@ -125,6 +126,14 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         };
     }, [nation]);
 
+    const changeMapMode = (mode: MapMode) => {
+        setMapMode(mode);
+
+        if (mode !== "resources") {
+            setResourceFilter(null);
+        }
+    };
+
     const layoutProps = {
         selection,
         setSelection,
@@ -141,7 +150,9 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         mapChanged,
         updateMap,
         mapMode,
-        setMapMode
+        setMapMode: changeMapMode,
+        resourceFilter,
+        setResourceFilter
     };
 
     return (
