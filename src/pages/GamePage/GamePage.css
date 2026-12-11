@@ -59,7 +59,7 @@ body,
 
 .map-reload {
     position: absolute;
-    z-index: 100;
+    z-index: 10;
 
     top: 8px;
     left: 8px;

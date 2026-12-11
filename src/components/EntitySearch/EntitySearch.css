@@ -1,9 +1,9 @@
-.entity-search {
-    position: relative;
+.search-dropdown.entity-search {
+    width: auto;
     margin-inline: 15px;
 }
 
-.entity-search-results {
+.entity-search .search-dropdown-options {
     position: absolute;
     top: 100%;
     left: 0;
@@ -11,9 +11,12 @@
     z-index: 100;
     background: white;
     border: 1px solid #d0d0d0;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
 }
 
-.entity-search-result {
+.entity-search .search-dropdown-option {
     width: 100%;
     display: flex;
     align-items: baseline;
@@ -23,18 +26,25 @@
     background: white;
     text-align: left;
     cursor: pointer;
+    color: inherit;
+    border-bottom: 0;
+    font: inherit;
 }
 
-.entity-search-result:hover, .entity-search-result.highlighted {
+.entity-search .search-dropdown-option:hover,
+.entity-search .search-dropdown-option.search-dropdown-option-highlighted {
     background: #f2f2f2;
 }
 
-.entity-search-name {
+.entity-search .search-dropdown-label {
     white-space: nowrap;
+    color: inherit;
+    font-size: inherit;
 }
 
-.entity-search-subtitle {
+.entity-search .search-dropdown-detail {
     font-size: 0.8em;
     color: #888;
     text-transform: uppercase;
+    white-space: normal;
 }

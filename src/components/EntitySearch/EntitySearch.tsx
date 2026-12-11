@@ -1,7 +1,8 @@
 import { playUiSound } from "../../sounds";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
-import "./EntitySearch.css"
+import SearchDropdown from "../SearchDropdown/SearchDropdown";
+import "./EntitySearch.css";
 import type { Selection } from "../../types/Selection";
 import type { Territory } from "../../types/Territory";
 import type { Nation } from "../../types/Nation";
@@ -83,15 +84,6 @@ function EntitySearch({
     setSelection,
 }: EntitySearchProps) {
     const [query, setQuery] = useState("");
-    const [highlightedIndex, setHighlightedIndex] = useState(-1);
-    const [isOpen, setIsOpen] = useState(false);
-
-
-
-    useEffect(() => {
-        setHighlightedIndex(-1);
-        setIsOpen(query.trim().length > 0);
-    }, [query]);
 
     const results = searchEntities(
         query,
@@ -114,100 +106,28 @@ function EntitySearch({
         }
 
         setQuery("");
-        setIsOpen(false);
-        setHighlightedIndex(-1);
-    };
-
-    const handleKeyDown = (
-        event: React.KeyboardEvent<HTMLInputElement>
-    ) => {
-        if (event.key === "Escape") {
-            setIsOpen(false);
-            setHighlightedIndex(-1);
-            return;
-        }
-
-        if (!isOpen || results.length === 0) {
-            return;
-        }
-
-        if (event.key === "ArrowDown") {
-            event.preventDefault();
-
-            setHighlightedIndex((current) =>
-                current < results.length - 1
-                    ? current + 1
-                    : 0
-            );
-        }
-
-        if (event.key === "ArrowUp") {
-            event.preventDefault();
-
-            setHighlightedIndex((current) =>
-                current > 0
-                    ? current - 1
-                    : results.length - 1
-            );
-        }
-
-        if (event.key === "Enter") {
-            event.preventDefault();
-
-            if (highlightedIndex >= 0) {
-                handleSelect(results[highlightedIndex]);
-            }
-        }
     };
 
     return (
-        <div className="entity-search">
-            <input
-                type="text"
-                value={query}
-                onChange={(event) => {
-                    setQuery(event.target.value);
-                    setIsOpen(true);
-                    
-                }}
-                onClick={() => {
-                  playUiSound("/click_search.wav")
-                }}
-                onKeyDown={handleKeyDown}
-                onFocus={() => {
-                    if (query.trim()) {
-                        setIsOpen(true);
-                    }
-                }}
-            />
-
-            {isOpen && results.length > 0 && (
-                <div className="entity-search-results">
-                    {results.map((result, index) => (
-                        <button
-                            key={`${result.type}-${result.name}`}
-                            className={`entity-search-result ${
-                                index === highlightedIndex
-                                    ? "highlighted"
-                                    : ""
-                            }`}
-                            onMouseDown={(event) => {
-                                event.preventDefault();
-                                handleSelect(result);
-                            }}
-                        >
-                            <span className="entity-search-name">
-                                {result.name}
-                            </span>
-
-                            <span className="entity-search-subtitle">
-                                {result.subtitle}
-                            </span>
-                        </button>
-                    ))}
-                </div>
-            )}
-        </div>
+        <SearchDropdown
+            id="entity-search"
+            className="entity-search"
+            value={query}
+            options={results.map(result => ({
+                value: `${result.type}:${result.name}`,
+                label: result.name,
+                detail: result.subtitle,
+            }))}
+            onChange={setQuery}
+            onSelect={value => {
+                const result = results.find(
+                    item => `${item.type}:${item.name}` === value
+                );
+                if (result) handleSelect(result);
+            }}
+            onInputClick={() => playUiSound("/click_search.wav")}
+            selectFirstOnEnter={false}
+        />
     );
 }
 
