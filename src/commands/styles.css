@@ -707,64 +707,6 @@
     text-align: center;
 }
 
-/* Deploy inventory dropdown */
-.deploy-unit-picker {
-    position: relative;
-    width: 100%;
-}
-
-.deploy-unit-picker > input {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.deploy-unit-options {
-    position: absolute;
-    top: calc(100% + 3px);
-    left: 0;
-    right: 0;
-    z-index: 50;
-    max-height: 250px;
-    overflow-y: auto;
-    background: #f3f3f3;
-    border: 1px solid #888;
-    box-shadow: 0 4px 10px #0003;
-}
-
-.deploy-unit-options > button {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    padding: 10px 12px;
-    text-align: left;
-    background: transparent;
-    color: #242424;
-    border: 0;
-    border-bottom: 1px solid #ccc;
-    cursor: pointer;
-    font: inherit;
-}
-
-.deploy-unit-options > button:hover,
-.deploy-unit-options > button:focus {
-    background: #d2d2d2;
-}
-
-.deploy-unit-options > button > span:last-child {
-    color: #555;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.deploy-unit-options > p {
-    padding: 10px 12px;
-    margin: 0;
-    font-size: 13px;
-}
-
-
 /* Merge Units: full-width military selection button */
 .merge-flow .merge-military-selector {
     width: 100%;

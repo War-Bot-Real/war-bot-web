@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { deploy, getInventory, getShop } from "../../api";
+import SearchDropdown from "../../components/SearchDropdown/SearchDropdown";
 import type { Shop } from "../../types/Shop";
 import type { Territory } from "../../types/Territory";
 
@@ -13,12 +14,9 @@ function DeployFlow({ territory }: { territory: Territory | null }) {
     const [availableUnits, setAvailableUnits] = useState<string[]>([]);
     const [inventoryLoading, setInventoryLoading] = useState(true);
     const [inventoryError, setInventoryError] = useState(false);
-    const [showUnits, setShowUnits] = useState(false);
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const unitPickerRef = useRef<HTMLDivElement>(null);
-
     const loadUnits = async () => {
         setInventoryLoading(true);
         try {
@@ -55,17 +53,6 @@ function DeployFlow({ territory }: { territory: Territory | null }) {
 
     useEffect(() => { void loadUnits(); }, []);
 
-    useEffect(() => {
-        const onPointerDown = (event: PointerEvent) => {
-            if (unitPickerRef.current && !unitPickerRef.current.contains(event.target as Node)) {
-                setShowUnits(false);
-            }
-        };
-        document.addEventListener("pointerdown", onPointerDown);
-        return () => document.removeEventListener("pointerdown", onPointerDown);
-    }, []);
-
-    const filteredUnits = availableUnits.filter(name => name.toLowerCase().includes(unit.toLowerCase()));
     const territoryName = territory?.name ?? terrInput;
 
 
@@ -114,7 +101,6 @@ const displayUnitName = (entered: string): string => {
             return;
         }
         setLoading(true);
-        setShowUnits(false);
         setSuccess(null);
         setError(null);
         try {
@@ -137,65 +123,33 @@ const displayUnitName = (entered: string): string => {
             <p className="command-subtitle">Deploy a unit in a territory you own.</p>
             <div className="command-form">
                 <label htmlFor="deploy-unit">Unit Type</label>
-                <div className="deploy-unit-picker" ref={unitPickerRef}>
-                    <input
-                        id="deploy-unit"
-                        type="text"
-                        autoComplete="off"
-                        role="combobox"
-                        aria-autocomplete="list"
-                        aria-expanded={showUnits}
-                        aria-controls="deploy-unit-options"
-                        onFocus={() => setShowUnits(true)}
-                        onClick={() => setShowUnits(true)}
-                        onKeyDown={event => {
-                            if (event.key === "Escape") setShowUnits(false);
-                            if (event.key === "ArrowDown") setShowUnits(true);
-                            if (event.key === "Enter" && showUnits && filteredUnits.length > 0) {
-                                event.preventDefault();
-                                setUnit(filteredUnits[0]);
-                                setShowUnits(false);
-                            }
-                        }}
-                        onChange={event => {
-                            setUnit(event.target.value);
-                            setShowUnits(true);
-                            setError(null);
-                            setSuccess(null);
-                        }}
-                        disabled={loading}
-                        placeholder={inventoryLoading ? "Loading available units..." : "Click or type to choose a unit"}
-                        value={unit}
-                    />
-                    {showUnits && !loading && (
-                        <div id="deploy-unit-options" className="deploy-unit-options" role="listbox" aria-label="Available units">
-                            {inventoryLoading ? (
-                                <p>Loading inventory...</p>
-                            ) : inventoryError ? (
-                                <p>Unable to load inventory. You can still type a unit name.</p>
-                            ) : filteredUnits.length === 0 ? (
-                                <p>{availableUnits.length ? "No matching units in inventory." : "No deployable units in inventory."}</p>
-                            ) : filteredUnits.map(name => (
-                                <button
-                                    type="button"
-                                    role="option"
-                                    aria-selected={unit === name}
-                                    key={name}
-                                    onClick={() => {
-                                        setUnit(name);
-                                        setShowUnits(false);
-                                        setQuan(1);
-                                        setError(null);
-                                        setSuccess(null);
-                                    }}
-                                >
-                                    <span>{name}</span>
-                                    <span>{Number(inventory[name]).toLocaleString()} available</span>
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                </div>
+                <SearchDropdown
+                    id="deploy-unit"
+                    value={unit}
+                    options={availableUnits.map(name => ({
+                        value: name,
+                        detail: `${Number(inventory[name]).toLocaleString()} available`,
+                    }))}
+                    onChange={value => {
+                        setUnit(value);
+                        setError(null);
+                        setSuccess(null);
+                    }}
+                    onSelect={value => {
+                        setUnit(value);
+                        setQuan(1);
+                        setError(null);
+                        setSuccess(null);
+                    }}
+                    disabled={loading}
+                    loading={inventoryLoading}
+                    loadingMessage="Loading inventory..."
+                    errorMessage={inventoryError ? "Unable to load inventory. You can still type a unit name." : undefined}
+                    placeholder={inventoryLoading ? "Loading available units..." : "Click or type to choose a unit"}
+                    optionsLabel="Available units"
+                    emptyMessage="No deployable units in inventory."
+                    noResultsMessage="No matching units in inventory."
+                />
                 <label>
                     Territory
                     <input
@@ -206,7 +160,7 @@ const displayUnitName = (entered: string): string => {
                             setSuccess(null);
                         }}
                         disabled={loading || territory !== null}
-                        placeholder="Territory"
+                        placeholder="Select Territory on Map..."
                         value={territoryName}
                     />
                 </label>
