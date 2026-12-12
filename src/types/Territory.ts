@@ -3,7 +3,7 @@ export interface Territory {
     nation: string;
     population: number;
     bordering: string[];
-    buildings: unknown[];
+    buildings: { Name: string }[];
     location: string[][];
     coast: string[];
     integrated: number;

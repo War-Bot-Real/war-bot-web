@@ -39,7 +39,7 @@ function TerritoriesFlow({ nation }: TerritoriesFlowProps) {
           <h3>{territory.name}</h3>
           <div><span>Population</span><strong>{territory.population.toLocaleString()}</strong></div>
           <div><span>Coastal</span><strong>{territory.coast.length ? "Yes" : "No"}</strong></div>
-          <div><span>Buildings</span><strong>{territory.buildings.length ? territory.buildings.map(String).join(", ") : "None"}</strong></div>
+          <div><span>Buildings</span><strong>{territory.buildings.length ? territory.buildings.map(building => building.Name).join(", ") : "None"}</strong></div>
         </article>)}
       </div>}
   </div>;
