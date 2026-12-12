@@ -27,6 +27,7 @@ function MobilePortrait({
     messages,
     territories,
     nations,
+    seas,
     gameTime,
     mapChanged,
     updateMap,
@@ -87,6 +88,7 @@ function MobilePortrait({
                     <GameMap
                         territories={territories}
                         nations={nations}
+                        seas={seas}
                         selection={selection}
                         nationSelectMode={nationSelectMode}
                         tileClicked={handleTileClick}

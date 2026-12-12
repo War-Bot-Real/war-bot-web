@@ -3,22 +3,24 @@ import { useEffect, useRef, useState } from "react";
 import { Application, Assets, Sprite, Texture, Graphics } from "pixi.js";
 
 import "./GameMap.css";
-import { getMapUrl, getMapData } from "../../api";
+import { getMapUrl, getMapData, getSeaMapUrl } from "../../api";
 import { buildTileLookup } from "../../map/buildTileLookup";
 import { buildPoliticalMap } from "../../map/buildPoliticalMap";
 import { buildTerrainMap } from "../../map/buildTerrainMap";
 import { buildResourceMap } from "../../map/buildResourceMap";
 import { buildBuildingMap } from "../../map/buildBuildingMap";
-import type { TilePixelLookup, Tile, Territory, ResourceType } from "../../types/Tile";
+import type { TilePixelLookup, Tile, Territory, ResourceType, Sea } from "../../types/Tile";
 import type { Nation } from "../../types/Nation";
 import type { Selection } from "../../types/Selection";
 import type { MapMode } from "../MapModeBar/MapModeBar";
 import type { MapData } from "../../types/MapData";
 import type { TerritoryClickModifiers } from "../../map/selection";
+import { buildSeaMap } from "../../map/buildSeaMap";
 
 interface GameMapProps {
     territories: Territory[];
     nations: Nation[];
+    seas: Sea[];
     selection: Selection;
     nationSelectMode: boolean;
     tileClicked: (
@@ -59,12 +61,17 @@ function buildMapModeImage(
         return buildBuildingMap(lookup, nations, selection, buildingFilter);
     }
 
+    if (mapMode === "sea") {
+        return buildSeaMap(lookup, selection);
+    }
+
     return buildPoliticalMap(lookup, nations, selection, gameTime);
 }
 
 function GameMap({
     territories,
     nations,
+    seas,
     selection,
     tileClicked,
     nationSelectMode,
@@ -79,11 +86,17 @@ function GameMap({
     const mapModeRef = useRef<Sprite | null>(null);
     const mapDataRef = useRef<MapData | null>(null);
 
-
     const nationSelectModeRef = useRef(nationSelectMode);
     const tileClickedRef = useRef(tileClicked);
 
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+
+    const baseMapRef = useRef<Sprite | null>(null);
+
+    const baseMapTexturesRef = useRef<{
+        regular: Texture;
+        sea: Texture;
+    } | null>(null);
 
     useEffect(() => {
         nationSelectModeRef.current = nationSelectMode;
@@ -126,20 +139,25 @@ function GameMap({
                 container.appendChild(pixiApp.canvas);
                 pixiApp.canvas.style.visibility = "hidden";
 
-                const [mapUrl, mapData] = await Promise.all([getMapUrl(), getMapData()]);
+                const [mapUrl, mapData, seaMapUrl] = await Promise.all([getMapUrl(), getMapData(), getSeaMapUrl()]);
                 mapDataRef.current = mapData;
 
                 if (cancelled) return;
 
-                /*
-                 * Load the original PNG.
-                 */
-                const texture = await Assets.load(mapUrl);
+                const [texture, seaTexture] = await Promise.all([Assets.load(mapUrl), Assets.load(seaMapUrl)]);
+
                 texture.source.scaleMode = "nearest";
+                seaTexture.source.scaleMode = "nearest";
+
+                baseMapTexturesRef.current = {
+                    regular: texture,
+                    sea: seaTexture,
+                };
 
                 if (cancelled) return;
 
                 const map = new Sprite(texture);
+                baseMapRef.current = map;
 
                 pixiApp.stage.addChild(map);
 
@@ -150,7 +168,7 @@ function GameMap({
                 const image = new Image();
 
                 image.crossOrigin = "anonymous";
-                image.src = mapUrl;
+                image.src = seaMapUrl;
 
                 await image.decode();
 
@@ -171,30 +189,17 @@ function GameMap({
 
                 context.drawImage(image, 0, 0);
 
-                const imageData = context.getImageData(
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height,
-                );
+                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
 
                 /*
-                 * Build the pixel → territory lookup.
+                 * Build the pixel → tile lookup.
                  */
-                const lookup = buildTileLookup(
-                    imageData,
-                    territories,
-                );
-                onMapDimensions(
-                    lookup.width,
-                    lookup.height,
-                );
+                const lookup = buildTileLookup(imageData, territories, seas);
+                onMapDimensions(lookup.width, lookup.height);
 
                 lookupRef.current = lookup;
 
-                console.log(
-                    `Tile lookup built: ${canvas.width} × ${canvas.height}`,
-                );
+                console.log(`Tile lookup built: ${canvas.width} × ${canvas.height}`);
 
                 /*
                  * Build the map mode images.
@@ -246,15 +251,28 @@ function GameMap({
                         const id = tileIds[index];
 
                         if (id === -1) continue;
+                        const isTerritory = lookup.tiles[id].type === "territory";
 
-                        if (x < width - 1 && tileIds[index + 1] !== id) {
-                            borders.moveTo(x + 1, y);
-                            borders.lineTo(x + 1, y + 1);
+                        if (x < width - 1) {
+                            const rightId = tileIds[index + 1];
+                            const rightIsTerritory = rightId !== -1 &&
+                                lookup.tiles[rightId].type === "territory";
+
+                            if (rightId !== id && (isTerritory || rightIsTerritory)) {
+                                borders.moveTo(x + 1, y);
+                                borders.lineTo(x + 1, y + 1);
+                            }
                         }
 
-                        if (y < height - 1 && tileIds[index + width] !== id) {
-                            borders.moveTo(x, y + 1);
-                            borders.lineTo(x + 1, y + 1);
+                        if (y < height - 1) {
+                            const bottomId = tileIds[index + width];
+                            const bottomIsTerritory = bottomId !== -1 &&
+                                lookup.tiles[bottomId].type === "territory";
+
+                            if (bottomId !== id && (isTerritory || bottomIsTerritory)) {
+                                borders.moveTo(x, y + 1);
+                                borders.lineTo(x + 1, y + 1);
+                            }
                         }
                     }
                 }
@@ -469,6 +487,17 @@ function GameMap({
             cancelled = true;
         };
     }, [selection, mapMode, status, nations, gameTime, resourceFilter, buildingFilter]);
+
+    useEffect(() => {
+        const map = baseMapRef.current;
+        const textures = baseMapTexturesRef.current;
+
+        if (!map || !textures) return;
+
+        map.texture = mapMode === "sea"
+            ? textures.sea
+            : textures.regular;
+    }, [mapMode, status]);
 
     return (
         <div

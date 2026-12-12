@@ -50,6 +50,10 @@ export async function getNationTerritories(nation: string) {
     return fetchRequest(`territories/${nation}`);
 }
 
+export async function getSeas() {
+    return fetchRequest('seas');
+}
+
 export interface MapResponse {
     url: {
         signedURL: string;
@@ -59,6 +63,18 @@ export interface MapResponse {
 
 export async function getMapUrl(): Promise<string> {
     const response = await fetch(`${API_URL}/map/expanded_europe/image`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch map: ${response.status}`);
+    }
+
+    const data: MapResponse = await response.json();
+
+    return data.url.signedUrl;
+}
+
+export async function getSeaMapUrl(): Promise<string> {
+    const response = await fetch(`${API_URL}/map/expanded_europe/seaimage`);
 
     if (!response.ok) {
         throw new Error(`Failed to fetch map: ${response.status}`);

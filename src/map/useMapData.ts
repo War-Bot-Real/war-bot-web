@@ -1,26 +1,33 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
-import { getTerritories, getNations, getGameTime } from "../api";
-import type { Territory } from "../types/Tile";
+import { getTerritories, getNations, getGameTime, getSeas } from "../api";
+import type { Sea, Territory } from "../types/Tile";
 import type { Nation } from "../types/Nation";
 
 export function useMapData() {
     const [territories, setTerritories] = useState<Territory[]>([]);
     const [nations, setNations] = useState<Nation[]>([]);
+    const [seas, setSeas] = useState<Sea[]>([]);
     const [gameTime, setGameTime] = useState(0);
     const [mapChanged, setMapChanged] = useState(false);
 
     const loadEntities = useCallback(async () => {
         try {
-            const [territories, nations, gameTime] = await Promise.all([
+            const [territories, nations, gameTime, seas] = await Promise.all([
                 getTerritories(),
                 getNations(),
-                getGameTime()
+                getGameTime(),
+                getSeas()
+                
             ]);
             setTerritories(territories.map((territory: Territory) => ({
                 ...territory,
                 type: "territory" as const,
+            })));
+            setSeas(seas.map((sea: Sea) => ({
+                ...sea,
+                type: "sea" as const,
             })));
             setNations(nations);
             setGameTime(gameTime);
@@ -58,5 +65,5 @@ export function useMapData() {
         setMapChanged(false);
     }
 
-    return { territories, nations, gameTime, mapChanged, updateMap };
+    return { territories, nations, seas, gameTime, mapChanged, updateMap };
 }

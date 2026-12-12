@@ -27,6 +27,7 @@ function MobileLandscape({
     messages,
     territories,
     nations,
+    seas,
     gameTime,
     mapChanged,
     updateMap,
@@ -79,6 +80,7 @@ function MobileLandscape({
                         <GameMap
                             territories={territories}
                             nations={nations}
+                            seas={seas}
                             selection={selection}
                             nationSelectMode={nationSelectMode}
                             tileClicked={handleTileClick}

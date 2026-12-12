@@ -46,7 +46,7 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
     const [resourceFilter, setResourceFilter] = useState<ResourceType | null>(null);
     const [buildingFilter, setBuildingFilter] = useState<string | null>(null);
 
-    const { territories, nations, gameTime, mapChanged, updateMap } = useMapData();
+    const { territories, nations, seas, gameTime, mapChanged, updateMap } = useMapData();
 
     const handleTileClick = (
         tile: Tile,
@@ -150,6 +150,7 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         messages,
         territories,
         nations,
+        seas,
         gameTime,
         mapChanged,
         updateMap,

@@ -2,7 +2,7 @@ import type { MapMode } from "../../../components/MapModeBar/MapModeBar";
 import type { Message } from "../../../types/Messages";
 import type { Nation } from "../../../types/Nation";
 import type { NotificationPopup } from "../../../types/NotificationPopup";
-import type { ResourceType, Tile, Territory } from "../../../types/Tile";
+import type { ResourceType, Tile, Territory, Sea } from "../../../types/Tile";
 import type { Selection } from "../../../types/Selection";
 import type { TerritoryClickModifiers } from "../../../map/selection";
 
@@ -24,6 +24,7 @@ export interface LayoutProps {
     messages: Message[];
     territories: Territory[];
     nations: Nation[];
+    seas: Sea[];
     gameTime: number;
     mapChanged: boolean;
     updateMap: () => Promise<void>;

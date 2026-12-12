@@ -20,18 +20,9 @@ function isColor(
 export function buildTileLookup(
     mapImageData: ImageData,
     territories: Territory[],
-    seasImageData?: ImageData,
     seas: Sea[] = []
 ): TilePixelLookup {
     const { width, height } = mapImageData;
-
-    if (seasImageData && (seasImageData.width !== width || seasImageData.height !== height)) {
-        throw new Error("Map and seas images must have identical dimensions.");
-    }
-
-    if (seas.length > 0 && !seasImageData) {
-        throw new Error("A seas image is required when sea tiles are provided.");
-    }
 
     const tileTerritories = territories.map(territory => ({
         ...territory,
@@ -130,18 +121,15 @@ export function buildTileLookup(
         );
     });
 
-    // Process seas afterward, preserving territory assignments.
-    if (seasImageData) {
-        seas.forEach((sea, index) => {
-            floodFill(
-                seasImageData,
-                SEA_COLOR,
-                territories.length + index,
-                sea.name,
-                sea.location
-            );
-        });
-    }
+    seas.forEach((sea, index) => {
+        floodFill(
+            mapImageData,
+            SEA_COLOR,
+            territories.length + index,
+            sea.name,
+            sea.location
+        );
+    });
 
     return {
         width,
