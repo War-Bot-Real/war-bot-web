@@ -7,7 +7,7 @@
     width: 100%;
 }
 
-.resource-mode-popup {
+.popup {
     position: absolute;
     bottom: calc(100% + 8px);
     left: 50%;
@@ -23,6 +23,6 @@
     white-space: nowrap;
 }
 
-.resource-mode-popup button {
+.popup button {
     flex: none;
 }

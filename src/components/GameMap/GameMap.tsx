@@ -8,6 +8,7 @@ import { buildTerritoryLookup } from "../../map/buildTerritoryLookup";
 import { buildPoliticalMap } from "../../map/buildPoliticalMap";
 import { buildTerrainMap } from "../../map/buildTerrainMap";
 import { buildResourceMap } from "../../map/buildResourceMap";
+import { buildBuildingMap } from "../../map/buildBuildingMap";
 import type { TerritoryPixelLookup, Territory, ResourceType } from "../../types/Territory";
 import type { Nation } from "../../types/Nation";
 import type { Selection } from "../../types/Selection";
@@ -29,6 +30,7 @@ interface GameMapProps {
     mapMode: MapMode;
     gameTime: number;
     resourceFilter?: ResourceType | null;
+    buildingFilter?: string | null;
 }
 
 function buildMapModeImage(
@@ -38,7 +40,8 @@ function buildMapModeImage(
     mapData: MapData,
     mapMode: MapMode,
     gameTime: number,
-    resourceFilter: ResourceType | null
+    resourceFilter: ResourceType | null,
+    buildingFilter: string | null
 ): ImageData {
     if (mapMode === "terrain") {
         return buildTerrainMap(lookup, mapData, selection);
@@ -50,6 +53,10 @@ function buildMapModeImage(
         }
 
         return new ImageData(lookup.width, lookup.height);
+    }
+
+    if (mapMode === "buildings") {
+        return buildBuildingMap(lookup, nations, selection, buildingFilter);
     }
 
     return buildPoliticalMap(lookup, nations, selection, gameTime);
@@ -64,7 +71,8 @@ function GameMap({
     onMapDimensions,
     mapMode,
     gameTime,
-    resourceFilter = null
+    resourceFilter = null,
+    buildingFilter = null
 }: GameMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const lookupRef = useRef<TerritoryPixelLookup | null>(null);
@@ -199,6 +207,7 @@ function GameMap({
                     mapMode,
                     gameTime,
                     resourceFilter,
+                    null,
                 );
 
                 if (cancelled) return;
@@ -432,6 +441,7 @@ function GameMap({
                 mapMode,
                 gameTime,
                 resourceFilter,
+                buildingFilter,
             );
 
             if (cancelled) return;
@@ -461,7 +471,7 @@ function GameMap({
         return () => {
             cancelled = true;
         };
-    }, [selection, mapMode, status, nations, gameTime, resourceFilter]);
+    }, [selection, mapMode, status, nations, gameTime, resourceFilter, buildingFilter]);
 
     return (
         <div

@@ -33,7 +33,9 @@ function MobilePortrait({
     mapMode,
     setMapMode,
     resourceFilter,
-    setResourceFilter
+    setResourceFilter,
+    buildingFilter,
+    setBuildingFilter
 }: LayoutProps) {
     const [mapDimensions, setMapDimensions] = useState({ width: 847, height: 672 });
     const [mapPanelWidth, setMapPanelWidth] = useState(600);
@@ -94,6 +96,7 @@ function MobilePortrait({
                         mapMode={mapMode}
                         gameTime={gameTime}
                         resourceFilter={resourceFilter}
+                        buildingFilter={buildingFilter}
                     />
                 </div>
 
@@ -102,6 +105,8 @@ function MobilePortrait({
                     setMapMode={setMapMode}
                     resourceFilter={resourceFilter}
                     setResourceFilter={setResourceFilter}
+                    buildingFilter={buildingFilter}
+                    setBuildingFilter={setBuildingFilter}
                 />
             </section>
 

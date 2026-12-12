@@ -2,6 +2,7 @@ import { supabase } from "./lib/supabase";
 import type { CollectResponse } from "./types/Collect";
 import type { MapData } from "./types/MapData";
 import type { Nation } from "./types/Nation";
+import type { Shop } from "./types/Shop";
 import type { TerritoryAsBorder } from "./types/Territory";
 
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -72,7 +73,7 @@ export async function getMapData(): Promise<MapData> {
   return fetchRequest('map/expanded_europe/data')
 }
 
-export async function getShop() {
+export async function getShop(): Promise<Shop> {
     return fetchRequest('shop');
 }
 

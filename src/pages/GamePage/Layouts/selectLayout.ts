@@ -31,6 +31,8 @@ export interface LayoutProps {
     setMapMode: (mode: MapMode) => void;
     resourceFilter: ResourceType | null;
     setResourceFilter: (resource: ResourceType | null) => void;
+    buildingFilter: string | null;
+    setBuildingFilter: (building: string | null) => void;
 }
 
 export const LayoutConstants = {

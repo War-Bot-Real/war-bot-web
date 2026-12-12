@@ -44,6 +44,7 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
     const [mapMode, setMapMode] = useState<MapMode>("political");
     const [layout, setLayout] = useState<Layout>();
     const [resourceFilter, setResourceFilter] = useState<ResourceType | null>(null);
+    const [buildingFilter, setBuildingFilter] = useState<string | null>(null);
 
     const { territories, nations, gameTime, mapChanged, updateMap } = useMapData();
 
@@ -132,6 +133,9 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         if (mode !== "resources") {
             setResourceFilter(null);
         }
+        if (mode !== "buildings") {
+            setBuildingFilter(null);
+        }
     };
 
     const layoutProps = {
@@ -152,7 +156,9 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         mapMode,
         setMapMode: changeMapMode,
         resourceFilter,
-        setResourceFilter
+        setResourceFilter,
+        buildingFilter,
+        setBuildingFilter
     };
 
     return (

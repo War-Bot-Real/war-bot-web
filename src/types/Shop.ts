@@ -10,4 +10,3 @@ export interface Shop {
     "Air Units": Record<string, ShopItem>;
     Buildings: Record<string, ShopItem>;
 }
-
