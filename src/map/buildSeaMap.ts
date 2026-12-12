@@ -1,13 +1,20 @@
+
 import type { TilePixelLookup } from "../types/Tile";
+import type { Nation } from "../types/Nation";
 import type { Selection } from "../types/Selection";
+import { buildPoliticalMap } from "./buildPoliticalMap";
 
 export function buildSeaMap(
     lookup: TilePixelLookup,
+    nations: Nation[],
     selection: Selection,
+    gameTime: number,
 ): ImageData {
-    const imageData = new ImageData(
-        lookup.width,
-        lookup.height,
+    const imageData = buildPoliticalMap(
+        lookup,
+        nations,
+        selection,
+        gameTime,
     );
 
     const selectedSeaNames = new Set<string>();

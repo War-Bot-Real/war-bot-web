@@ -62,7 +62,7 @@ function buildMapModeImage(
     }
 
     if (mapMode === "sea") {
-        return buildSeaMap(lookup, selection);
+        return buildSeaMap(lookup, nations, selection, gameTime);
     }
 
     return buildPoliticalMap(lookup, nations, selection, gameTime);
@@ -88,6 +88,7 @@ function GameMap({
 
     const nationSelectModeRef = useRef(nationSelectMode);
     const tileClickedRef = useRef(tileClicked);
+    const currentMapModeRef = useRef(mapMode);
 
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -101,7 +102,8 @@ function GameMap({
     useEffect(() => {
         nationSelectModeRef.current = nationSelectMode;
         tileClickedRef.current = tileClicked;
-    }, [nationSelectMode, tileClicked]);
+        currentMapModeRef.current = mapMode;
+    }, [nationSelectMode, tileClicked, mapMode]);
 
     useEffect(() => {
         let app: Application | null = null;
@@ -393,6 +395,10 @@ function GameMap({
 
                     const tile = lookup.tiles[territoryIndex];
 
+                    if (tile.type === "sea" && currentMapModeRef.current !== "sea") {
+                        return;
+                    }
+
                     tileClickedRef.current(
                         tile,
                         {
@@ -433,7 +439,7 @@ function GameMap({
                 app = null;
             }
         };
-    }, [territories, nations]);
+    }, [territories, nations, mapMode]);
 
     useEffect(() => {
         let cancelled = false;
