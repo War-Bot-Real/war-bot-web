@@ -1,6 +1,7 @@
 import { supabase } from "./lib/supabase";
 import type { CollectResponse } from "./types/Collect";
 import type { MapData } from "./types/MapData";
+import type { Nation } from "./types/Nation";
 import type { TerritoryAsBorder } from "./types/Territory";
 
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
@@ -36,7 +37,7 @@ export async function getNations() {
     return fetchRequest('nations');
 }
 
-export async function getNation(nation: string) {
+export async function getNation(nation: string): Promise<Nation> {
     return fetchRequest(`nation/${nation}`);
 }
 

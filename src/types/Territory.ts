@@ -3,7 +3,7 @@ export interface Territory {
     nation: string;
     population: number;
     bordering: string[];
-    buildings: { Name: string }[];
+    buildings: Building[];
     location: string[][];
     coast: string[];
     integrated: number;
@@ -28,4 +28,9 @@ export interface TerritoryAsBorder {
   Name: string  
   Nation: string;
   NationFlag?: string;
+}
+
+export interface Building {
+  Name: string;
+  BuiltBy?: string;
 }
