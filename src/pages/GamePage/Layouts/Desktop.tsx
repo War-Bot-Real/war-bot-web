@@ -17,7 +17,7 @@ import { LayoutConstants, type LayoutProps } from "./selectLayout";
 function Desktop({
     selection,
     setSelection,
-    handleTerritoryClick,
+    handleTileClick,
     activeCommand,
     setActiveCommand,
     notifPopup,
@@ -79,7 +79,7 @@ function Desktop({
                         nations={nations}
                         selection={selection}
                         nationSelectMode={nationSelectMode}
-                        territoryClicked={handleTerritoryClick}
+                        tileClicked={handleTileClick}
                         onMapDimensions={(width, height) =>
                             setMapDimensions({ width, height })
                         }

@@ -4,11 +4,12 @@ import type { Selection } from "../../types/Selection";
 import type { Territory } from "../../types/Tile";
 
 function getSelectedTerritories(selection: Selection): Territory[] {
-    if (selection?.type === "territory") {
-        return [selection.territory];
-    }
-
-    return selection?.type === "territories" ? selection.territories : [];
+    const tiles = selection?.type === "tile"
+        ? [selection.tile]
+        : selection?.type === "tiles"
+            ? selection.tiles
+            : [];
+    return tiles.filter((tile): tile is Territory => tile.type === "territory");
 }
 
 function getPriceEntries(data: unknown): [string, string][] {

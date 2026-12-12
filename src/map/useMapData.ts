@@ -18,7 +18,10 @@ export function useMapData() {
                 getNations(),
                 getGameTime()
             ]);
-            setTerritories(territories);
+            setTerritories(territories.map((territory: Territory) => ({
+                ...territory,
+                type: "territory" as const,
+            })));
             setNations(nations);
             setGameTime(gameTime);
         } catch (error) {

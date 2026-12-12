@@ -13,8 +13,10 @@ export function buildTerrainMap(
         lookup.height,
     );
     const selectedTerritoryNames =
-        selection?.type === "territories"
-            ? new Set(selection.territories.map((territory) => territory.name))
+        selection?.type === "tiles"
+            ? new Set(selection.tiles
+                .filter((tile) => tile.type === "territory")
+                .map((territory) => territory.name))
             : null;
 
     for (let i = 0; i < lookup.tileIds.length; i++) {
@@ -41,8 +43,9 @@ export function buildTerrainMap(
         let r, g, b: number;
 
         if (
-            (selection?.type === "territory" &&
-                selection.territory.name !== territory.name) ||
+            (selection?.type === "tile" &&
+                (selection.tile.type !== "territory" ||
+                    selection.tile.name !== territory.name)) ||
             (selectedTerritoryNames !== null &&
                 !selectedTerritoryNames.has(territory.name)) ||
             (selection?.type === "nation" &&

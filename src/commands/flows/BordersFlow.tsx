@@ -16,7 +16,11 @@ function BordersFlow({ selection }: { selection: Selection }) {
             return;
         }
 
-        if (selection.type === "territories") {
+        if (selection.type === "tiles") {
+            return;
+        }
+
+        if (selection.type === "tile" && selection.tile.type !== "territory") {
             return;
         }
 
@@ -26,9 +30,9 @@ function BordersFlow({ selection }: { selection: Selection }) {
                   if (selection.type === 'nation') {
                     setName(selection.nation.name);
                     response = await getNationBorders(selection.nation.name);
-                  } else if (selection.type === "territory") {
-                    setName(selection.territory.name);
-                    response = await getBorders(selection.territory.name);
+                  } else if (selection.type === "tile" && selection.tile.type === "territory") {
+                    setName(selection.tile.name);
+                    response = await getBorders(selection.tile.name);
                   } else {
                     return;
                   }
@@ -51,12 +55,22 @@ function BordersFlow({ selection }: { selection: Selection }) {
         );
     }
 
-    if (selection.type === "territories") {
+    if (selection.type === "tiles") {
         return (
             <div className="command-flow borders-flow">
                 <p className="command-empty">
                     Borders can be viewed for one territory or nation at a
                     time. Select a single territory or nation.
+                </p>
+            </div>
+        );
+    }
+
+    if (selection.type === "tile" && selection.tile.type !== "territory") {
+        return (
+            <div className="command-flow borders-flow">
+                <p className="command-empty">
+                    Select a territory or nation to view its borders.
                 </p>
             </div>
         );

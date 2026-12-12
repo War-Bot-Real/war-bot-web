@@ -15,9 +15,9 @@ import type { Nation } from "../../types/Nation";
 import type { Message } from "../../types/Messages";
 import type { Player } from "../../types/Player";
 import type { NotificationPopup } from "../../types/NotificationPopup";
-import type { ResourceType, Territory } from "../../types/Tile";
+import type { ResourceType, Tile } from "../../types/Tile";
 import type { TerritoryClickModifiers } from "../../map/selection";
-import { getSelectionAfterTerritoryClick } from "../../map/selection";
+import { getSelectionAfterTileClick } from "../../map/selection";
 import selectLayout, { LayoutConstants, type Layout } from "./Layouts/selectLayout";
 import MobilePortrait from "./Layouts/MobilePortrait";
 import MobileLandscape from "./Layouts/MobileLandscape";
@@ -48,15 +48,15 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
 
     const { territories, nations, gameTime, mapChanged, updateMap } = useMapData();
 
-    const handleTerritoryClick = (
-        territory: Territory,
+    const handleTileClick = (
+        tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
     ) => {
         setSelection((current) =>
-            getSelectionAfterTerritoryClick(
+            getSelectionAfterTileClick(
                 current,
-                territory,
+                tile,
                 territories,
                 nations,
                 modifiers,
@@ -141,7 +141,7 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
     const layoutProps = {
         selection,
         setSelection,
-        handleTerritoryClick,
+        handleTileClick,
         activeCommand,
         setActiveCommand,
         notifPopup,

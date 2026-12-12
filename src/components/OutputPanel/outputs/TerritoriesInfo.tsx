@@ -1,19 +1,23 @@
-import type { Territory } from "../../../types/Tile";
+import type { Tile } from "../../../types/Tile";
 
 interface TerritoriesInfoProps {
-    territories: Territory[];
+    tiles: Tile[];
 }
 
-function TerritoriesInfo({ territories }: TerritoriesInfoProps) {
+function TerritoriesInfo({ tiles }: TerritoriesInfoProps) {
     return (
         <>
             <h2>
-                {territories.length}{" "}
-                {territories.length === 1 ? "territory" : "territories"}{" "}
+                {tiles.length}{" "}
+                {tiles.length === 1 ? "tile" : "tiles"}{" "}
                 selected
             </h2>
-            {territories.map((territory) => (
-                <p key={territory.name}>{territory.name}, {territory.nation}</p>
+            {tiles.map((tile) => (
+                <p key={`${tile.type}:${tile.name}`}>
+                    {tile.type === "territory"
+                        ? `${tile.name}, ${tile.nation}`
+                        : `${tile.name}, Sea`}
+                </p>
             ))}
         </>
     );

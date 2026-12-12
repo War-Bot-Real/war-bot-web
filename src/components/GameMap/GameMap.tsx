@@ -9,7 +9,7 @@ import { buildPoliticalMap } from "../../map/buildPoliticalMap";
 import { buildTerrainMap } from "../../map/buildTerrainMap";
 import { buildResourceMap } from "../../map/buildResourceMap";
 import { buildBuildingMap } from "../../map/buildBuildingMap";
-import type { TilePixelLookup, Territory, ResourceType } from "../../types/Tile";
+import type { TilePixelLookup, Tile, Territory, ResourceType } from "../../types/Tile";
 import type { Nation } from "../../types/Nation";
 import type { Selection } from "../../types/Selection";
 import type { MapMode } from "../MapModeBar/MapModeBar";
@@ -21,8 +21,8 @@ interface GameMapProps {
     nations: Nation[];
     selection: Selection;
     nationSelectMode: boolean;
-    territoryClicked: (
-        territory: Territory,
+    tileClicked: (
+        tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
     ) => void;
@@ -66,7 +66,7 @@ function GameMap({
     territories,
     nations,
     selection,
-    territoryClicked,
+    tileClicked,
     nationSelectMode,
     onMapDimensions,
     mapMode,
@@ -81,14 +81,14 @@ function GameMap({
 
 
     const nationSelectModeRef = useRef(nationSelectMode);
-    const territoryClickedRef = useRef(territoryClicked);
+    const tileClickedRef = useRef(tileClicked);
 
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
     useEffect(() => {
         nationSelectModeRef.current = nationSelectMode;
-        territoryClickedRef.current = territoryClicked;
-    }, [nationSelectMode, territoryClicked]);
+        tileClickedRef.current = tileClicked;
+    }, [nationSelectMode, tileClicked]);
 
     useEffect(() => {
         let app: Application | null = null;
@@ -375,11 +375,7 @@ function GameMap({
 
                     const tile = lookup.tiles[territoryIndex];
 
-                    if (tile.type !== "territory") {
-                        return;
-                    }
-
-                    territoryClickedRef.current(
+                    tileClickedRef.current(
                         tile,
                         {
                             ctrlKey: event.ctrlKey,

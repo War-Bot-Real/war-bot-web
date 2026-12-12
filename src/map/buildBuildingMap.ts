@@ -22,10 +22,11 @@ export function buildBuildingMap(
         const hasBuilding = building !== null &&
             territory.buildings.some(b => b.Name === building);
 
-        const isSelected = selection?.type === "territory"
-            ? selection.territory.name === territory.name
-            : selection?.type === "territories"
-                ? selection.territories.some(t => t.name === territory.name)
+        const isSelected = selection?.type === "tile"
+            ? selection.tile.type === "territory" &&
+                selection.tile.name === territory.name
+            : selection?.type === "tiles"
+                ? selection.tiles.some(t => t.type === "territory" && t.name === territory.name)
                 : selection?.type === "nation"
                     ? territory.nation === selection.nation.name
                     : false;

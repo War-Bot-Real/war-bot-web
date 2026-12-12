@@ -95,8 +95,8 @@ function EntitySearch({
         playUiSound("/click_select.wav")
         if (result.type === "territory") {
             setSelection({
-                type: "territory",
-                territory: result.territory,
+                type: "tile",
+                tile: { ...result.territory, type: "territory" },
             });
         } else {
             setSelection({

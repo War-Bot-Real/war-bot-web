@@ -44,6 +44,11 @@ function OutputPanel({
     activeCommand,
     nation,
 }: OutputPanelProps) {
+    const selectedTerritory =
+        selection?.type === "tile" && selection.tile.type === "territory"
+            ? selection.tile
+            : null;
+
     const singleTerritoryCommands = new Set([
         "deploy",
         "merge",
@@ -60,14 +65,14 @@ function OutputPanel({
     ]);
 
     if (
-        selection?.type === "territories" &&
+        selection?.type === "tiles" &&
         activeCommand !== null &&
         singleTerritoryCommands.has(activeCommand)
     ) {
         return (
             <section className="output-panel">
                 <p className="command-empty">
-                    This command does not support multi-territory selection.
+                    This command does not support multi-tile selection.
                     Select one territory normally to continue.
                 </p>
             </section>
@@ -98,11 +103,7 @@ function OutputPanel({
                 <TheatersFlow />
             ) : activeCommand === "deploy" ? (
                 <DeployFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory
-                            : null
-                    }
+                    territory={selectedTerritory}
                 />
             ) : activeCommand === "ally" ? (
                 <AllyFlow
@@ -130,94 +131,75 @@ function OutputPanel({
                 />
             ) : activeCommand === "merge" ? (
                 <MergeFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory.name
-                            : null
-                    }
+                    territory={selectedTerritory?.name ?? null}
                 />
             ) : activeCommand === "split" ? (
                 <SplitFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory.name
-                            : null
-                    }
+                    territory={selectedTerritory?.name ?? null}
                 />
             ) : activeCommand === "disband" ? (
                 <DisbandFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory.name
-                            : null
-                    }
+                    territory={selectedTerritory?.name ?? null}
                 />
             ) : activeCommand === "attack" ? (
                 <AttackFlow
-                    terrInput={
-                        selection?.type === "territory"
-                            ? selection.territory
-                            : null
-                    }
+                    terrInput={selectedTerritory}
                 />
             ) : activeCommand === "move" ? (
                 <MoveFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory
-                            : null
-                    }
+                    territory={selectedTerritory}
                 />
             ) : activeCommand === "forces" ? (
-                <ForcesFlow selectedTerritory={selection?.type === "territory" ? selection.territory.name : null} />
+                <ForcesFlow selectedTerritory={selectedTerritory?.name ?? null} />
             ) : activeCommand === "resflow" ? (
                 <ResflowFlow />
             ) : activeCommand === "loadcarrier" ? (
                 <LoadCarrierFlow />
             ) : activeCommand === "build" ? (
                 <BuildFlow
-                    territory={
-                        selection?.type === "territory"
-                            ? selection.territory
-                            : null
-                    }
+                    territory={selectedTerritory}
                 />
             ) : activeCommand === "pave" ? (
                 <PaveFlow selection={selection} />
             ) : activeCommand === "createtheater" ? (
                 <CreateTheaterFlow selection={selection} />
             ) : activeCommand === "army" ? (
-                <ForcesFlow domain="ground" selectedTerritory={selection?.type === "territory" ? selection.territory.name : null} />
+                <ForcesFlow domain="ground" selectedTerritory={selectedTerritory?.name ?? null} />
             ) : activeCommand === "navy" ? (
-                <ForcesFlow domain="naval" selectedTerritory={selection?.type === "territory" ? selection.territory.name : null} />
+                <ForcesFlow domain="naval" selectedTerritory={selectedTerritory?.name ?? null} />
             ) : activeCommand === "airforce" ? (
-                <ForcesFlow domain="air" selectedTerritory={selection?.type === "territory" ? selection.territory.name : null} />
+                <ForcesFlow domain="air" selectedTerritory={selectedTerritory?.name ?? null} />
             ) : activeCommand === "top" ? (
                 <TopFlow />
             ) : activeCommand === "territories" ? (
                 <TerritoriesFlow nation={selection?.type === "nation" ? selection.nation.name : null}/>
-            ) : selection?.type === "territory" ? (
-                <TerritoryFlow territory={selection.territory}/>
+            ) : selectedTerritory ? (
+                <TerritoryFlow territory={selectedTerritory}/>
+            ) : selection?.type === "tile" ? (
+                <>
+                    <h2>{selection.tile.name}</h2>
+                    <p>Sea</p>
+                </>
             ) : selection?.type === "nation" ? (
                 <NationFlow nation={selection.nation}/>
-            ) : selection?.type === "territories" ? (
-                <TerritoriesInfo territories={selection.territories} />
+            ) : selection?.type === "tiles" ? (
+                <TerritoriesInfo tiles={selection.tiles} />
             ) : (
                 <>
                     <h2>Welcome</h2>
 
                     <p>
-                        Select a territory or nation on the map.
+                        Select a tile or nation on the map.
                     </p>
 
                     <br />
 
                     <p>
-                        <b>Left Click:</b> Select Territory
+                        <b>Left Click:</b> Select Tile
                     </p>
 
                     <p>
-                        <b>Ctrl + Click:</b> Add or remove a territory
+                        <b>Ctrl + Click:</b> Add or remove a tile
                     </p>
 
                     <p>

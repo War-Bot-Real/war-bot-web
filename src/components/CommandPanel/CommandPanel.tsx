@@ -11,7 +11,9 @@ interface CommandPanelProps {
 }
 
 function CommandPanel({selection, nation, setActiveCommand}: CommandPanelProps) {
-    const context = selection?.type ?? "general";
+    const context = selection?.type === "tile"
+        ? selection.tile.type
+        : selection?.type ?? "general";
     const [search, setSearch] = useState("");
 
 

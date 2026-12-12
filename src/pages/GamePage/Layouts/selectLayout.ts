@@ -2,7 +2,7 @@ import type { MapMode } from "../../../components/MapModeBar/MapModeBar";
 import type { Message } from "../../../types/Messages";
 import type { Nation } from "../../../types/Nation";
 import type { NotificationPopup } from "../../../types/NotificationPopup";
-import type { ResourceType, Territory } from "../../../types/Tile";
+import type { ResourceType, Tile, Territory } from "../../../types/Tile";
 import type { Selection } from "../../../types/Selection";
 import type { TerritoryClickModifiers } from "../../../map/selection";
 
@@ -11,8 +11,8 @@ export type Layout = "desktop" | "mobile-landscape" | "mobile-portrait";
 export interface LayoutProps {
     selection: Selection;
     setSelection: (selection: Selection) => void;
-    handleTerritoryClick: (
-        territory: Territory,
+    handleTileClick: (
+        tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
     ) => void;

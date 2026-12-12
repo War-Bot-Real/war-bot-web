@@ -18,7 +18,7 @@ import { LayoutConstants, type LayoutProps } from "./selectLayout";
 function MobileLandscape({
     selection,
     setSelection,
-    handleTerritoryClick,
+    handleTileClick,
     activeCommand,
     setActiveCommand,
     notifPopup,
@@ -81,7 +81,7 @@ function MobileLandscape({
                             nations={nations}
                             selection={selection}
                             nationSelectMode={nationSelectMode}
-                            territoryClicked={handleTerritoryClick}
+                            tileClicked={handleTileClick}
                             onMapDimensions={(width, height) =>
                                 setMapDimensions({ width, height })
                             }

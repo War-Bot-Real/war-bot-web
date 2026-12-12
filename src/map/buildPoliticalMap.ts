@@ -9,8 +9,10 @@ export function buildPoliticalMap(lookup: TilePixelLookup, nations: Nation[], se
 
     const nationsByName = new Map<string, Nation>();
     const selectedTerritoryNames =
-        selection?.type === "territories"
-            ? new Set(selection.territories.map((territory) => territory.name))
+        selection?.type === "tiles"
+            ? new Set(selection.tiles
+                .filter((tile) => tile.type === "territory")
+                .map((territory) => territory.name))
             : null;
 
     for (const nation of nations) {
@@ -44,8 +46,9 @@ export function buildPoliticalMap(lookup: TilePixelLookup, nations: Nation[], se
          */
         let selected = true;
 
-        if (selection?.type === "territory") {
-            selected = territory.name === selection.territory.name;
+        if (selection?.type === "tile") {
+            selected = selection.tile.type === "territory" &&
+                territory.name === selection.tile.name;
         } else if (selectedTerritoryNames) {
             selected = selectedTerritoryNames.has(territory.name);
         } else if (selection?.type === "nation") {

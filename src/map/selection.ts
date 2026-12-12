@@ -1,18 +1,27 @@
 import type { Nation } from "../types/Nation";
 import type { Selection } from "../types/Selection";
-import type { Territory } from "../types/Tile";
+import type { Tile, Territory } from "../types/Tile";
 
 export interface TerritoryClickModifiers {
     ctrlKey: boolean;
     shiftKey: boolean;
 }
 
-function normalizeTerritorySelection(territories: Territory[]): Selection {
-    if (territories.length === 0) return null;
-    if (territories.length === 1) {
-        return { type: "territory", territory: territories[0] };
+function getSelectedTiles(selection: Selection): Tile[] {
+    if (selection?.type === "tile") return [selection.tile];
+    return selection?.type === "tiles" ? selection.tiles : [];
+}
+
+function normalizeTileSelection(tiles: Tile[]): Selection {
+    if (tiles.length === 0) return null;
+    if (tiles.length === 1) {
+        return { type: "tile", tile: tiles[0] };
     }
-    return { type: "territories", territories };
+    return { type: "tiles", tiles };
+}
+
+function tileKey(tile: Tile): string {
+    return `${tile.type}:${tile.name}`;
 }
 
 function toggleNationTerritories(
@@ -21,130 +30,112 @@ function toggleNationTerritories(
 ): Selection {
     if (nationTerritories.length === 0) return selection;
 
-    const selectedTerritories =
-        selection?.type === "territory"
-            ? [selection.territory]
-            : selection?.type === "territories"
-              ? selection.territories
-              : [];
+    const selectedTiles = getSelectedTiles(selection);
     const selectedNames = new Set(
-        selectedTerritories.map((territory) => territory.name),
+        selectedTiles.map(tileKey),
     );
-    const nationNames = new Set(
-        nationTerritories.map((territory) => territory.name),
-    );
+    const nationNames = new Set(nationTerritories.map(tileKey));
     const nationAlreadySelected = nationTerritories.every((territory) =>
-        selectedNames.has(territory.name),
+        selectedNames.has(tileKey(territory)),
     );
 
     if (nationAlreadySelected) {
-        return normalizeTerritorySelection(
-            selectedTerritories.filter(
-                (territory) => !nationNames.has(territory.name),
+        return normalizeTileSelection(
+            selectedTiles.filter(
+                (tile) => tile.type !== "territory" || !nationNames.has(tileKey(tile)),
             ),
         );
     }
 
     const mergedTerritories = new Map(
-        [...selectedTerritories, ...nationTerritories].map((territory) => [
-            territory.name,
-            territory,
+        [...selectedTiles, ...nationTerritories].map((tile) => [
+            tileKey(tile),
+            tile,
         ]),
     );
 
-    return normalizeTerritorySelection([...mergedTerritories.values()]);
+    return normalizeTileSelection([...mergedTerritories.values()]);
 }
 
-export function getSelectionAfterTerritoryClick(
+export function getSelectionAfterTileClick(
     selection: Selection,
-    clickedTerritory: Territory,
+    clickedTile: Tile,
     territories: Territory[],
     nations: Nation[],
     modifiers: TerritoryClickModifiers,
     nationSelectMode: boolean,
 ): Selection {
-    const nation = nations.find(
-        (item) => item.name === clickedTerritory.nation,
-    );
+    const nation = clickedTile.type === "territory"
+        ? nations.find((item) => item.name === clickedTile.nation)
+        : undefined;
 
     if (modifiers.ctrlKey && modifiers.shiftKey) {
-        const nationTerritories = territories.filter(
-            (territory) => territory.nation === clickedTerritory.nation,
-        );
-        const selectedTerritories =
-            selection?.type === "territory"
-                ? [selection.territory]
-                : selection?.type === "territories"
-                  ? selection.territories
-                  : [];
-        const selectedNames = new Set(
-            selectedTerritories.map((territory) => territory.name),
-        );
-        const additions = nationTerritories.filter(
-            (territory) => !selectedNames.has(territory.name),
-        );
+        const selectedTiles = getSelectedTiles(selection);
+        const selectedNames = new Set(selectedTiles.map(tileKey));
+        const additions = clickedTile.type === "territory"
+            ? territories
+                .filter((territory) => territory.nation === clickedTile.nation)
+                .filter((territory) => !selectedNames.has(tileKey(territory)))
+            : selectedNames.has(tileKey(clickedTile))
+                ? []
+                : [clickedTile];
 
         if (additions.length === 0) return selection;
 
-        const mergedTerritories = new Map(
-            [...selectedTerritories, ...additions].map((territory) => [
-                territory.name,
-                territory,
+        const mergedTiles = new Map(
+            [...selectedTiles, ...additions].map((tile) => [
+                tileKey(tile),
+                tile,
             ]),
         );
 
-        return normalizeTerritorySelection([
-            ...mergedTerritories.values(),
-        ]);
+        return normalizeTileSelection([...mergedTiles.values()]);
     }
 
     if (modifiers.shiftKey) {
-        return nation ? { type: "nation", nation } : selection;
+        if (clickedTile.type === "territory") {
+            return nation ? { type: "nation", nation } : selection;
+        }
+        return { type: "tile", tile: clickedTile };
     }
 
     if (modifiers.ctrlKey) {
-        if (nationSelectMode) {
+        if (nationSelectMode && clickedTile.type === "territory") {
             const nationTerritories = territories.filter(
-                (territory) => territory.nation === clickedTerritory.nation,
+                (territory) => territory.nation === clickedTile.nation,
             );
             return toggleNationTerritories(selection, nationTerritories);
         }
 
         if (selection === null) {
-            return {
-                type: "territories",
-                territories: [clickedTerritory],
-            };
+            return { type: "tiles", tiles: [clickedTile] };
         }
 
         if (selection.type === "nation") {
-            return { type: "territory", territory: clickedTerritory };
+            return { type: "tile", tile: clickedTile };
         }
 
-        const selectedTerritories =
-            selection.type === "territory"
-                ? [selection.territory]
-                : selection.territories;
+        const selectedTiles = getSelectedTiles(selection);
 
-        const isSelected = selectedTerritories.some(
-            (territory) => territory.name === clickedTerritory.name,
+        const isSelected = selectedTiles.some(
+            (tile) => tileKey(tile) === tileKey(clickedTile),
         );
 
         if (isSelected) {
-            return normalizeTerritorySelection(
-                selectedTerritories.filter(
-                    (territory) => territory.name !== clickedTerritory.name,
+            return normalizeTileSelection(
+                selectedTiles.filter(
+                    (tile) => tileKey(tile) !== tileKey(clickedTile),
                 ),
             );
         }
 
-        return normalizeTerritorySelection([
-            ...selectedTerritories,
-            clickedTerritory,
-        ]);
+        return normalizeTileSelection([...selectedTiles, clickedTile]);
     }
 
     if (nationSelectMode) {
+        if (clickedTile.type !== "territory") {
+            return { type: "tile", tile: clickedTile };
+        }
         if (!nation) return selection;
         return selection?.type === "nation" &&
             selection.nation.name === nation.name
@@ -152,5 +143,5 @@ export function getSelectionAfterTerritoryClick(
             : { type: "nation", nation };
     }
 
-    return { type: "territory", territory: clickedTerritory };
+    return { type: "tile", tile: clickedTile };
 }
