@@ -1,4 +1,5 @@
 export interface Territory {
+    type: "territory";
     name: string;
     nation: string;
     population: number;
@@ -17,11 +18,20 @@ export interface Territory {
 
 export type ResourceType = "Oil" | "Coal" | "Iron";
 
-export interface TerritoryPixelLookup {
+export interface Sea {
+    type: "sea";
+    name: string;
+    location: string[][];
+    bordering: string[];
+}
+
+export type Tile = Territory | Sea;
+
+export interface TilePixelLookup {
     width: number;
     height: number;
-    territoryIds: Int32Array;
-    territories: Territory[];
+    tileIds: Int32Array;
+    tiles: Tile[];
 }
 
 export interface TerritoryAsBorder {

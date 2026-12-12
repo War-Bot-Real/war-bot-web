@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createTheater } from "../../api";
 import type { Selection } from "../../types/Selection";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 function getSelectedTerritories(selection: Selection): Territory[] {
     if (selection?.type === "territory") {

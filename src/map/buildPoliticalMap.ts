@@ -1,9 +1,9 @@
 import type { Nation } from "../types/Nation";
 import type { Selection } from "../types/Selection";
-import type { TerritoryPixelLookup } from "../types/Territory";
+import type { TilePixelLookup } from "../types/Tile";
 
-export function buildPoliticalMap(lookup: TerritoryPixelLookup, nations: Nation[], selection: Selection, gameTime: number): ImageData {
-    const { width, height, territoryIds, territories } = lookup;
+export function buildPoliticalMap(lookup: TilePixelLookup, nations: Nation[], selection: Selection, gameTime: number): ImageData {
+    const { width, height, tileIds, tiles } = lookup;
 
     const pixels = new Uint8ClampedArray(width * height * 4,);
 
@@ -17,15 +17,20 @@ export function buildPoliticalMap(lookup: TerritoryPixelLookup, nations: Nation[
         nationsByName.set(nation.name, nation);
     }
 
-    for (let i = 0; i < territoryIds.length; i++) {
-        const territoryIndex = territoryIds[i];
+    for (let i = 0; i < tileIds.length; i++) {
+        const territoryIndex = tileIds[i];
 
         if (territoryIndex === -1) {
             pixels[i * 4 + 3] = 0;
             continue;
         }
 
-        const territory = territories[territoryIndex];
+        const territory = tiles[territoryIndex];
+
+        if (territory.type !== "territory") {
+            pixels[i * 4 + 3] = 0;
+            continue;
+        }
 
         const nation = nationsByName.get(territory.nation);
 

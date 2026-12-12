@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { move } from "../../api";
 import MilitaryView from "../../components/MilitaryView/MilitaryView";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 function MoveFlow({ territory }: { territory: Territory | null }) {
     const [target, setTarget] = useState("");

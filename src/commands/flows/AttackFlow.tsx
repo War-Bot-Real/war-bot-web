@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { attack } from "../../api";
 import MilitaryView from "../../components/MilitaryView/MilitaryView";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 function AttackFlow({terrInput}: {terrInput: Territory | null}) {
     const [territory, setTerritory] = useState<string>("");

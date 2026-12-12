@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getBorders, getNationBorders } from "../../api";
 import type { Selection } from "../../types/Selection";
-import type { TerritoryAsBorder } from "../../types/Territory";
+import type { TerritoryAsBorder } from "../../types/Tile";
 import Flag from "../../components/Flag";
 
 function BordersFlow({ selection }: { selection: Selection }) {

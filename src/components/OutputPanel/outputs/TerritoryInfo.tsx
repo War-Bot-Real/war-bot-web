@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { MapData } from "../../../types/MapData";
-import type { Building, Territory } from "../../../types/Territory";
+import type { Building, Territory } from "../../../types/Tile";
 import { getGameTime, getMapData, getNation } from "../../../api";
 import { formatTime } from "../../../utils";
 

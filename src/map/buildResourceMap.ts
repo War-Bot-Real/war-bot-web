@@ -1,6 +1,6 @@
 
 import type { Selection } from "../types/Selection";
-import type { TerritoryPixelLookup, ResourceType } from "../types/Territory";
+import type { TilePixelLookup, ResourceType } from "../types/Tile";
 
 const resourceColors: Record<ResourceType, [number, number, number]> = {
     Oil: [218, 145, 35],
@@ -9,16 +9,19 @@ const resourceColors: Record<ResourceType, [number, number, number]> = {
 };
 
 export function buildResourceMap(
-    lookup: TerritoryPixelLookup,
+    lookup: TilePixelLookup,
     selection: Selection,
     resource: ResourceType
 ): ImageData {
-    const { width, height, territoryIds, territories } = lookup;
+    const { width, height, tileIds, tiles } = lookup;
 
     const imageData = new ImageData(width, height);
 
     const maxResource = Math.max(
-        ...territories.map((territory) => territory.resources[resource])
+        0,
+        ...tiles
+            .filter((tile) => tile.type === "territory")
+            .map((territory) => territory.resources[resource])
     );
 
     const selectedTerritoryNames =
@@ -28,14 +31,18 @@ export function buildResourceMap(
 
     const [targetR, targetG, targetB] = resourceColors[resource];
 
-    for (let i = 0; i < territoryIds.length; i++) {
-        const territoryIndex = territoryIds[i];
+    for (let i = 0; i < tileIds.length; i++) {
+        const territoryIndex = tileIds[i];
 
         if (territoryIndex === -1) {
             continue;
         }
 
-        const territory = territories[territoryIndex];
+        const territory = tiles[territoryIndex];
+
+        if (territory.type !== "territory") {
+            continue;
+        }
         const pixel = i * 4;
 
         let selected = true;

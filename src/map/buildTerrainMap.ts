@@ -1,10 +1,10 @@
 
-import type { TerritoryPixelLookup } from "../types/Territory";
+import type { TilePixelLookup } from "../types/Tile";
 import type { MapData } from "../types/MapData";
 import type { Selection } from "../types/Selection";
 
 export function buildTerrainMap(
-    lookup: TerritoryPixelLookup,
+    lookup: TilePixelLookup,
     mapData: MapData,
     selection: Selection
 ): ImageData {
@@ -17,14 +17,18 @@ export function buildTerrainMap(
             ? new Set(selection.territories.map((territory) => territory.name))
             : null;
 
-    for (let i = 0; i < lookup.territoryIds.length; i++) {
-        const territoryIndex = lookup.territoryIds[i];
+    for (let i = 0; i < lookup.tileIds.length; i++) {
+        const territoryIndex = lookup.tileIds[i];
 
         if (territoryIndex === -1) {
             continue;
         }
 
-        const territory = lookup.territories[territoryIndex];
+        const territory = lookup.tiles[territoryIndex];
+
+        if (territory.type !== "territory") {
+            continue;
+        }
 
         const terrain = mapData.Terrains[territory.terrain - 1];
 

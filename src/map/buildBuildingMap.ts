@@ -1,21 +1,23 @@
 
 import type { Nation } from "../types/Nation";
 import type { Selection } from "../types/Selection";
-import type { TerritoryPixelLookup } from "../types/Territory";
+import type { TilePixelLookup } from "../types/Tile";
 
 export function buildBuildingMap(
-    lookup: TerritoryPixelLookup,
+    lookup: TilePixelLookup,
     nations: Nation[],
     selection: Selection,
     building: string | null
 ): ImageData {
     const image = new ImageData(lookup.width, lookup.height);
 
-    for (let i = 0; i < lookup.territoryIds.length; i++) {
-        const territoryId = lookup.territoryIds[i];
+    for (let i = 0; i < lookup.tileIds.length; i++) {
+        const territoryId = lookup.tileIds[i];
         if (territoryId === -1) continue;
 
-        const territory = lookup.territories[territoryId];
+        const territory = lookup.tiles[territoryId];
+
+        if (territory.type !== "territory") continue;
 
         const hasBuilding = building !== null &&
             territory.buildings.some(b => b.Name === building);

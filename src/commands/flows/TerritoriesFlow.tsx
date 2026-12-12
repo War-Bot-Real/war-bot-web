@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getNationTerritories } from "../../api";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 interface TerritoriesFlowProps { nation: string | null; }
 

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { build, getInventory, getShop } from "../../api";
 import SearchDropdown from "../../components/SearchDropdown/SearchDropdown";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 type InventoryItem = {
     name: string;

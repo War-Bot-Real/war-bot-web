@@ -4,7 +4,7 @@ import { useState } from "react";
 import SearchDropdown from "../SearchDropdown/SearchDropdown";
 import "./EntitySearch.css";
 import type { Selection } from "../../types/Selection";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 import type { Nation } from "../../types/Nation";
 
 interface EntitySearchProps {

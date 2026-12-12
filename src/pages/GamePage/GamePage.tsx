@@ -15,7 +15,7 @@ import type { Nation } from "../../types/Nation";
 import type { Message } from "../../types/Messages";
 import type { Player } from "../../types/Player";
 import type { NotificationPopup } from "../../types/NotificationPopup";
-import type { ResourceType, Territory } from "../../types/Territory";
+import type { ResourceType, Territory } from "../../types/Tile";
 import type { TerritoryClickModifiers } from "../../map/selection";
 import { getSelectionAfterTerritoryClick } from "../../map/selection";
 import selectLayout, { LayoutConstants, type Layout } from "./Layouts/selectLayout";

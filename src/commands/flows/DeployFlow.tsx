@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { deploy, getInventory, getShop } from "../../api";
 import SearchDropdown from "../../components/SearchDropdown/SearchDropdown";
 import type { Shop } from "../../types/Shop";
-import type { Territory } from "../../types/Territory";
+import type { Territory } from "../../types/Tile";
 
 const resourceNames = new Set(["money", "iron", "steel", "coal", "oil", "power", "population"]);
 

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { getTerritories, getNations, getGameTime } from "../api";
-import type { Territory } from "../types/Territory";
+import type { Territory } from "../types/Tile";
 import type { Nation } from "../types/Nation";
 
 export function useMapData() {

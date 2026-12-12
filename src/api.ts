@@ -3,7 +3,7 @@ import type { CollectResponse } from "./types/Collect";
 import type { MapData } from "./types/MapData";
 import type { Nation } from "./types/Nation";
 import type { Shop } from "./types/Shop";
-import type { TerritoryAsBorder } from "./types/Territory";
+import type { TerritoryAsBorder } from "./types/Tile";
 
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 

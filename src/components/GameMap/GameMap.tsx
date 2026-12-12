@@ -4,12 +4,12 @@ import { Application, Assets, Sprite, Texture, Graphics } from "pixi.js";
 
 import "./GameMap.css";
 import { getMapUrl, getMapData } from "../../api";
-import { buildTerritoryLookup } from "../../map/buildTerritoryLookup";
+import { buildTileLookup } from "../../map/buildTileLookup";
 import { buildPoliticalMap } from "../../map/buildPoliticalMap";
 import { buildTerrainMap } from "../../map/buildTerrainMap";
 import { buildResourceMap } from "../../map/buildResourceMap";
 import { buildBuildingMap } from "../../map/buildBuildingMap";
-import type { TerritoryPixelLookup, Territory, ResourceType } from "../../types/Territory";
+import type { TilePixelLookup, Territory, ResourceType } from "../../types/Tile";
 import type { Nation } from "../../types/Nation";
 import type { Selection } from "../../types/Selection";
 import type { MapMode } from "../MapModeBar/MapModeBar";
@@ -34,7 +34,7 @@ interface GameMapProps {
 }
 
 function buildMapModeImage(
-    lookup: TerritoryPixelLookup,
+    lookup: TilePixelLookup,
     nations: Nation[],
     selection: Selection,
     mapData: MapData,
@@ -75,7 +75,7 @@ function GameMap({
     buildingFilter = null
 }: GameMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const lookupRef = useRef<TerritoryPixelLookup | null>(null);
+    const lookupRef = useRef<TilePixelLookup | null>(null);
     const mapModeRef = useRef<Sprite | null>(null);
     const mapDataRef = useRef<MapData | null>(null);
 
@@ -181,7 +181,7 @@ function GameMap({
                 /*
                  * Build the pixel → territory lookup.
                  */
-                const lookup = buildTerritoryLookup(
+                const lookup = buildTileLookup(
                     imageData,
                     territories,
                 );
@@ -193,7 +193,7 @@ function GameMap({
                 lookupRef.current = lookup;
 
                 console.log(
-                    `Territory lookup built: ${canvas.width} × ${canvas.height}`,
+                    `Tile lookup built: ${canvas.width} × ${canvas.height}`,
                 );
 
                 /*
@@ -238,21 +238,21 @@ function GameMap({
                 pixiApp.stage.addChild(mapModeSprite);
 
                 const borders = new Graphics();
-                const { width, height, territoryIds } = lookup;
+                const { width, height, tileIds } = lookup;
 
                 for (let y = 0; y < height; y++) {
                     for (let x = 0; x < width; x++) {
                         const index = y * width + x;
-                        const id = territoryIds[index];
+                        const id = tileIds[index];
 
                         if (id === -1) continue;
 
-                        if (x < width - 1 && territoryIds[index + 1] !== id) {
+                        if (x < width - 1 && tileIds[index + 1] !== id) {
                             borders.moveTo(x + 1, y);
                             borders.lineTo(x + 1, y + 1);
                         }
 
-                        if (y < height - 1 && territoryIds[index + width] !== id) {
+                        if (y < height - 1 && tileIds[index + width] !== id) {
                             borders.moveTo(x, y + 1);
                             borders.lineTo(x + 1, y + 1);
                         }
@@ -367,19 +367,20 @@ function GameMap({
                         y * lookup.width + x;
 
                     const territoryIndex =
-                        lookup.territoryIds[index];
+                        lookup.tileIds[index];
 
                     if (territoryIndex === -1) {
                         return;
                     }
 
-                    const territory =
-                        lookup.territories[
-                            territoryIndex
-                        ];
+                    const tile = lookup.tiles[territoryIndex];
+
+                    if (tile.type !== "territory") {
+                        return;
+                    }
 
                     territoryClickedRef.current(
-                        territory,
+                        tile,
                         {
                             ctrlKey: event.ctrlKey,
                             shiftKey: event.shiftKey,

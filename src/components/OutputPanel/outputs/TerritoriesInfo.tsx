@@ -1,4 +1,4 @@
-import type { Territory } from "../../../types/Territory";
+import type { Territory } from "../../../types/Tile";
 
 interface TerritoriesInfoProps {
     territories: Territory[];

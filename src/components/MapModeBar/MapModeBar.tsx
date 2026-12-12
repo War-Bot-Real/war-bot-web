@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
-import type { ResourceType } from "../../types/Territory";
+import type { ResourceType } from "../../types/Tile";
 import type { Shop } from "../../types/Shop";
 import { getShop } from "../../api";
 import "./MapModeBar.css";
 
 type MapMode =
     | "political"
+    | "sea"
     | "terrain"
     | "resources"
-    | "buildings"
-    | "army"
-    | "growth"
-    | "sea";
+    | "buildings";
 
 interface MapModeBarProps {
     mapMode: MapMode;
@@ -51,12 +49,10 @@ function MapModeBar({
 
     const modes: { id: MapMode; label: string }[] = [
         { id: "political", label: "Political" },
+        { id: "sea", label: "Sea" },
         { id: "terrain", label: "Terrain" },
         { id: "resources", label: "Resources" },
-        { id: "buildings", label: "Buildings" },
-        { id: "army", label: "Army" },
-        { id: "growth", label: "Growth" },
-        { id: "sea", label: "Sea" },
+        { id: "buildings", label: "Buildings" }
     ];
 
     const handleModeClick = (mode: MapMode) => {

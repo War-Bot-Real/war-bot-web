@@ -1,4 +1,4 @@
-import type { Territory } from "./Territory";
+import type { Territory } from "./Tile";
 import type { Nation } from "./Nation";
 
 export type Selection =

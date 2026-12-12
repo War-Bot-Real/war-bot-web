@@ -1,6 +1,6 @@
 import type { Nation } from "../types/Nation";
 import type { Selection } from "../types/Selection";
-import type { Territory } from "../types/Territory";
+import type { Territory } from "../types/Tile";
 
 export interface TerritoryClickModifiers {
     ctrlKey: boolean;
