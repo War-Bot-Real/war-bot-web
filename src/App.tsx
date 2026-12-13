@@ -1,5 +1,5 @@
 import { playUiSound } from "./sounds";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { Navigate, Route, Routes, useNavigate } from "react-router";
 
@@ -24,30 +24,49 @@ function App() {
 
     const navigate = useNavigate();
     const authUserId = session?.user.id ?? null;
+    const currentAuthUserId = useRef<string | null>(null);
 
     useEffect(() => {
+        let cancelled = false;
+        let receivedAuthEvent = false;
+
+        const updateSession = (nextSession: Session | null) => {
+            const nextAuthUserId = nextSession?.user.id ?? null;
+
+            if (currentAuthUserId.current !== nextAuthUserId) {
+                currentAuthUserId.current = nextAuthUserId;
+                setNation(null);
+                setMessages([]);
+                setUser(null);
+            }
+
+            setSession(nextSession);
+        };
+
         supabase.auth.getSession().then(({ data }) => {
-            setSession(data.session);
-            setLoading(false);
+            if (!cancelled && !receivedAuthEvent) {
+                updateSession(data.session);
+                setLoading(false);
+            }
         });
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
             (_event, session) => {
-                setNation(null);
-                setMessages([]);
-                setUser(null);
-                setSession(session);
+                if (cancelled) return;
+
+                receivedAuthEvent = true;
+                updateSession(session);
+                setLoading(false);
             }
         );
 
-        return () => subscription.unsubscribe();
+        return () => {
+            cancelled = true;
+            subscription.unsubscribe();
+        };
     }, []);
 
     useEffect(() => {
-        setNation(null);
-        setMessages([]);
-        setUser(null);
-
         if (!authUserId) {
             return;
         }

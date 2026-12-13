@@ -1,3 +1,4 @@
+import { resetGame } from "../api";
 import "./AccountPage.css"; // To be replaced with Admin CSS Page
 
 type AdminPageProps = {
@@ -11,6 +12,12 @@ function AdminPage({ onBack }: AdminPageProps) {
                 <button onClick={onBack}>Back to game</button>
                 <h1>Admin Page</h1>
             </header>
+
+            <section className="account-info">
+              <button onClick={resetGame}>
+                Reset Game
+              </button>
+            </section>
         </main>
     );
 }

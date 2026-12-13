@@ -247,3 +247,7 @@ export async function addToTheater(name: string, tiles: string[]) {
 export async function removeFromTheater(name: string, tiles: string[]) {
     return fetchRequest(`theaters/remove/${name}`, "POST", {tiles});
 }
+
+export async function resetGame() {
+    return fetchRequest(`reset`);
+}
