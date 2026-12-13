@@ -123,7 +123,7 @@ function AccountPage({ onBack, user }: AccountPageProps) {
                                 )}
                             </div>
 
-                            {usernameError && <p className="username-error">{usernameError}</p>}
+                            {usernameError && <p className="account-error">{usernameError}</p>}
                         </>
                     ) : (
                         <p>Guest Account</p>

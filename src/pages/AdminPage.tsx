@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { resetGame } from "../api";
 import "./AccountPage.css"; // To be replaced with Admin CSS Page
 
@@ -6,6 +7,21 @@ type AdminPageProps = {
 };
 
 function AdminPage({ onBack }: AdminPageProps) {
+    const [resetting, setReset] = useState(false);
+    const [resetError, setResetError] = useState("");
+
+    const handleReset = async() => {
+        setReset(true);
+        try {
+          await resetGame();
+        }
+        catch (error: any) {
+          setResetError(error.message);
+        } finally {
+          setReset(false);
+        }
+    }
+
     return (
         <main className="account-page">
             <header>
@@ -14,9 +30,10 @@ function AdminPage({ onBack }: AdminPageProps) {
             </header>
 
             <section className="account-info">
-              <button onClick={resetGame}>
-                Reset Game
+              <button onClick={handleReset} disabled={resetting}>
+                {resetting ? "Resetting Game..." : "Reset Game"}
               </button>
+              {resetError && <p className="account-error"> { resetError } </p>}
             </section>
         </main>
     );
