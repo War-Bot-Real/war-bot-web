@@ -134,6 +134,12 @@ export const commands: Command[] = [
         requiresNation: true
     },
     {
+        id: "nap",
+        name: "Non-Aggression Pact",
+        context: "nation",
+        requiresNation: true
+    },
+    {
         id: "merge",
         name: "Merge Units",
         context: "general",

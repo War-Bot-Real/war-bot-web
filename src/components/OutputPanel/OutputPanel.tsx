@@ -15,6 +15,7 @@ import BuyFlow from "../../commands/flows/BuyFlow";
 import DeployFlow from "../../commands/flows/DeployFlow";
 import IncomeFlow from "../../commands/flows/IncomeFlow";
 import AllyFlow from "../../commands/flows/AllyFlow";
+import NapFlow from "../../commands/flows/NapFlow";
 import DeclareWarFlow from "../../commands/flows/DeclareWarFlow";
 import WarsFlow from "../../commands/flows/WarFlow";
 import GiveFlow from "../../commands/flows/GiveFlow";
@@ -107,6 +108,15 @@ function OutputPanel({
                 />
             ) : activeCommand === "ally" ? (
                 <AllyFlow
+                    nation={
+                        selection?.type === "nation"
+                            ? selection.nation
+                            : null
+                    }
+                />
+            ) : activeCommand === "nap" ? (
+                <NapFlow
+                    key={selection?.type === "nation" ? selection.nation.name : ""}
                     nation={
                         selection?.type === "nation"
                             ? selection.nation

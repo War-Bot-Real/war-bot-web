@@ -138,7 +138,11 @@ export async function generateDiscordLink() {
 }
 
 export async function ally(nation: string) {
-    return fetchRequest("ally", "POST", {nation});
+    return fetchRequest(`ally/${nation}`, "POST");
+}
+
+export async function nap(nation: string) {
+    return fetchRequest(`nap/${nation}`, "POST");
 }
 
 export async function declareWar(nation: string) {
