@@ -145,6 +145,14 @@ export async function nap(nation: string) {
     return fetchRequest(`nap/${nation}`, "POST");
 }
 
+export async function trust(nation: string) {
+    return fetchRequest(`trust/${nation}`, "POST");
+}
+
+export async function makeEnemy(nation: string) {
+    return fetchRequest(`enemy/${nation}`, "POST");
+}
+
 export async function declareWar(nation: string) {
     return fetchRequest("declarewar", "POST", {nation});
 }

@@ -33,6 +33,8 @@ import TopFlow from "../../commands/flows/TopFlow";
 import PaveFlow from "../../commands/flows/PaveFlow";
 import CreateTheaterFlow from "../../commands/flows/CreateTheaterFlow";
 import TheatersFlow from "../../commands/flows/TheatersFlow";
+import TrustFlow from "../../commands/flows/TrustFlow";
+import EnemyFlow from "../../commands/flows/EnemyFlow";
 
 interface OutputPanelProps {
     selection: Selection;
@@ -116,6 +118,24 @@ function OutputPanel({
                 />
             ) : activeCommand === "nap" ? (
                 <NapFlow
+                    key={selection?.type === "nation" ? selection.nation.name : ""}
+                    nation={
+                        selection?.type === "nation"
+                            ? selection.nation
+                            : null
+                    }
+                />
+            ) : activeCommand === "trust" ? (
+                <TrustFlow
+                    key={selection?.type === "nation" ? selection.nation.name : ""}
+                    nation={
+                        selection?.type === "nation"
+                            ? selection.nation
+                            : null
+                    }
+                />
+            ) : activeCommand === "enemy" ? (
+                <EnemyFlow
                     key={selection?.type === "nation" ? selection.nation.name : ""}
                     nation={
                         selection?.type === "nation"

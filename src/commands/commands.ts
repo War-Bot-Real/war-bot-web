@@ -140,6 +140,18 @@ export const commands: Command[] = [
         requiresNation: true
     },
     {
+        id: "trust",
+        name: "Trust Nation",
+        context: "nation",
+        requiresNation: true
+    },
+    {
+        id: "enemy",
+        name: "Make Enemy",
+        context: "nation",
+        requiresNation: true
+    },
+    {
         id: "merge",
         name: "Merge Units",
         context: "general",
