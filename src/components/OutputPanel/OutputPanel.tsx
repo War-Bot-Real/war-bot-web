@@ -35,6 +35,7 @@ import CreateTheaterFlow from "../../commands/flows/CreateTheaterFlow";
 import TheatersFlow from "../../commands/flows/TheatersFlow";
 import TrustFlow from "../../commands/flows/TrustFlow";
 import EnemyFlow from "../../commands/flows/EnemyFlow";
+import CedeFlow from "../../commands/flows/CedeFlow";
 
 interface OutputPanelProps {
     selection: Selection;
@@ -65,6 +66,7 @@ function OutputPanel({
         "airforce",
         "build",
         "borders",
+        "cede",
     ]);
 
     if (
@@ -153,6 +155,15 @@ function OutputPanel({
                 />
             ) : activeCommand === "give" ? (
                 <GiveFlow
+                    nation={
+                        selection?.type === "nation"
+                            ? selection.nation
+                            : null
+                    }
+                />
+            ) : activeCommand === "cede" ? (
+                <CedeFlow
+                    territory={selectedTerritory}
                     nation={
                         selection?.type === "nation"
                             ? selection.nation

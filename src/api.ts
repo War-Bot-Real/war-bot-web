@@ -263,3 +263,7 @@ export async function removeFromTheater(name: string, tiles: string[]) {
 export async function resetGame() {
     return fetchRequest(`reset`, "POST");
 }
+
+export async function cede(territory: string, nation: string) {
+    return fetchRequest(`cede/${territory}/${nation}`, "POST");
+}
