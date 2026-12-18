@@ -211,7 +211,7 @@ function GameMap({
                     nations,
                     selection,
                     mapData,
-                    mapMode,
+                    currentMapModeRef.current,
                     gameTime,
                     resourceFilter,
                     null,
@@ -439,7 +439,7 @@ function GameMap({
                 app = null;
             }
         };
-    }, [territories, nations, mapMode]);
+    }, [territories, nations]);
 
     useEffect(() => {
         let cancelled = false;
