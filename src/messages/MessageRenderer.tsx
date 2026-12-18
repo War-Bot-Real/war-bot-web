@@ -19,11 +19,7 @@ function renderNodes(
                 return node.value;
 
             case "flag":
-                return (
-                    <span key={index} className="flag">
-                        <Flag code={node.countryCode} className="flag" />
-                    </span>
-                );
+                return <Flag code={node.countryCode} className="mini-flag" />;
 
             case "bold":
                 return <strong key={index}>{renderNodes(node.children, flattenHeadings)}</strong>;
