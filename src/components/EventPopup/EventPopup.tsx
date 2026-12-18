@@ -1,4 +1,5 @@
 import type { Message } from "../../types/Messages";
+import MessageRenderer from "../../messages/MessageRenderer";
 import "./EventPopup.css";
 
 interface EventPopupProps {
@@ -30,7 +31,7 @@ function EventPopup({ events, setEvents }: EventPopupProps) {
                           </button>
                       )}
 
-                      <p>{event.message}</p>
+                      <MessageRenderer message={event.message}></MessageRenderer>
                   </div>
                 </div>
             ))}

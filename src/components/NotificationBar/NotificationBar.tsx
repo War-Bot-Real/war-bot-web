@@ -7,6 +7,7 @@ import type { NotificationPopup } from "../../types/NotificationPopup";
 import type { Unread } from "../../types/Read";
 import { getLastRead, readCategory } from "../../api";
 import type { Nation } from "../../types/Nation";
+import MessageRenderer from "../../messages/MessageRenderer";
 
 interface NotificationBarProps {
     nation: Nation | null,
@@ -130,7 +131,9 @@ function NotificationBar({ nation, messages, popup, setPopup }: NotificationBarP
                                 <div className="timestamp">
                                     {new Date(message.time).toLocaleString("en-US", dateFormat)}
                                 </div>
-                                <p className="message-content">{message.message}</p>
+                                <p className="message-content">
+                                    <MessageRenderer message={message.message} />
+                                </p>
                             </div>
                         ))
                     )}
@@ -155,7 +158,8 @@ function NotificationBar({ nation, messages, popup, setPopup }: NotificationBarP
                                     {new Date(message.time).toLocaleString("en-US", dateFormat)}
                                 </div>
                                 <p className="message-content">
-                                    <strong>{message.sender === nation?.name ? `To ${message.recipient}` : `From ${message.sender}`}:</strong> {message.message}
+                                    <strong>{message.sender === nation?.name ? `To ${message.recipient}` : `From ${message.sender}`}:</strong>
+                                    <MessageRenderer message={message.message} />
                                 </p>
                             </div>
                         ))
@@ -183,7 +187,9 @@ function NotificationBar({ nation, messages, popup, setPopup }: NotificationBarP
                                 <div className="timestamp">
                                     {new Date(message.time).toLocaleString("en-US", dateFormat)}
                                 </div>
-                                <p className="message-content">{message.message}</p>
+                                <p className="message-content">
+                                    <MessageRenderer message={message.message} />
+                                </p>
                             </div>
                         ))
                     )}
