@@ -137,7 +137,7 @@ function MilitaryView({
     return (
         <div className={`military-view${open ? " military-view-open" : ""}`}>
             <button
-                className="action-button"
+                className="action-button selector-trigger"
                 onClick={() => setOpen(!open)}
             >
                 {open ? "Hide Military" : "Select from Military"}
@@ -214,7 +214,7 @@ function MilitaryView({
                         )}
 
                         {error && (
-                            <p className="command-error">{error}</p>
+                            <p className="command-feedback command-feedback--error">{error}</p>
                         )}
 
                         {!loading && !error && (

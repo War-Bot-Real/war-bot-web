@@ -48,8 +48,8 @@ function DeclareWarFlow({ nation }: DeclareWarFlowProps) {
     };
 
     return (
-        <div className="command-flow declare-war-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Declare war on another nation.
             </p>
 
@@ -75,14 +75,14 @@ function DeclareWarFlow({ nation }: DeclareWarFlowProps) {
             </div>
 
             {result !== null && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     You have declared war on {result.target}. It cost{" "}
                     {result.cost.toLocaleString()} political power.
                 </p>
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

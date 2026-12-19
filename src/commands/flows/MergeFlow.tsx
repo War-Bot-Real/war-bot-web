@@ -53,19 +53,19 @@ function MergeFlow({ territory }: { territory: string | null }) {
     };
 
     return (
-        <div className="command-flow merge-flow">
-            <div className="command-form">
+        <div className="command-panel">
+            <div className="command-form command-form--full-width-actions">
                 <div>
-                    <label className="unit-header">
+                    <label className="field-heading">
                         Units Selected
                     </label>
 
-                    <div className="unit-labels">
+                    <div className="chip-list">
                         {units.length === 0
                             ? "None Selected"
                             : units.map(unit => (
                                 <span
-                                    className="unit-label"
+                                    className="chip"
                                     key={unit}
                                 >
                                     {unit}
@@ -76,7 +76,7 @@ function MergeFlow({ territory }: { territory: string | null }) {
                 </div>
 
                 {/* Select units BEFORE merging. */}
-                <div className="merge-military-selector">
+                <div className="selector-container">
                     <MilitaryView
                         selectedUnits={units}
                         setSelectedUnits={setUnits}
@@ -98,11 +98,11 @@ function MergeFlow({ territory }: { territory: string | null }) {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
 
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

@@ -36,7 +36,7 @@ function AllyFlow({ nation }: AllyFlowProps) {
     };
 
     return (
-        <div className="command-flow ally-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <label>
                     Nation
@@ -61,7 +61,7 @@ function AllyFlow({ nation }: AllyFlowProps) {
             </div>
 
             {accepted !== null && nation !== null && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     {accepted
                         ? `You have accepted ${nation.name}'s offer of an alliance. Good luck to you both, and may this alliance last.`
                         : `Sent an ally request to ${nation.name}`}
@@ -69,7 +69,7 @@ function AllyFlow({ nation }: AllyFlowProps) {
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

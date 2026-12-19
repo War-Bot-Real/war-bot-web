@@ -64,14 +64,14 @@ function ResflowFlow() {
     });
 
     return (
-        <div className="command-flow resflow-flow">
+        <div className="command-panel">
             <h2 className="command-title">Resource Flow</h2>
 
             {resources.length === 0 ? (
                 <p className="command-empty">No resource flow data available.</p>
             ) : (
                 <div className="command-list">
-                    <div className="resflow-row resflow-header" aria-hidden="true">
+                    <div className="grid-row grid-header" aria-hidden="true">
                         <span>Resource</span>
                         <span>Ideal</span>
                         <span>Actual</span>
@@ -81,11 +81,11 @@ function ResflowFlow() {
                         const ideal = flow.ideal[resource] ?? 0;
                         const actual = flow.actual[resource] ?? 0;
                         const difference = actual - ideal;
-                        const status = difference < 0 ? "shortage" : difference > 0 ? "surplus" : "balanced";
+                        const status = difference < 0 ? "negative" : difference > 0 ? "positive" : "balanced";
 
                         return (
                             <div
-                                className={`command-row resflow-row resflow-${status}`}
+                                className={`command-row grid-row state-${status}`}
                                 key={resource}
                             >
                                 <span>

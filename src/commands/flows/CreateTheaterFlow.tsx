@@ -76,8 +76,8 @@ function CreateTheaterFlow({ selection }: { selection: Selection }) {
     };
 
     return (
-        <div className="command-flow create-theater-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Select any number of territories on the map, then enter a name
                 for the theater.
             </p>
@@ -130,8 +130,8 @@ function CreateTheaterFlow({ selection }: { selection: Selection }) {
                 </button>
             </div>
 
-            {success && <p className="command-success">{success}</p>}
-            {error && <p className="command-error">{error}</p>}
+            {success && <p className="command-feedback command-feedback--success">{success}</p>}
+            {error && <p className="command-feedback command-feedback--error">{error}</p>}
         </div>
     );
 }

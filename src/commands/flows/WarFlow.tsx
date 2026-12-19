@@ -30,11 +30,11 @@ function WarsFlow() {
                 </p>
             ) : (
                 wars.map((war) => (
-                    <div className="command-flow war" key={war.name}>
+                    <div className="command-panel command-panel--spaced" key={war.name}>
                         <h3 className="command-section-title">{war.name}</h3>
 
-                        <div className="war-sides">
-                            <div className="war-side">
+                        <div className="columns">
+                            <div className="column">
                                 <h4>Aggressors</h4>
 
                                 {war.aggressors.map((country) => (
@@ -42,7 +42,7 @@ function WarsFlow() {
                                 ))}
                             </div>
 
-                            <div className="war-side">
+                            <div className="column">
                                 <h4>Defenders</h4>
 
                                 {war.defenders.map((country) => (

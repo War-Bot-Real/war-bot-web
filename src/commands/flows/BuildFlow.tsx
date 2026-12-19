@@ -129,8 +129,8 @@ function BuildFlow({ territory }: { territory: Territory | null }) {
     };
 
     return (
-        <div className="command-flow build-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Build a structure in a territory you own.
             </p>
 
@@ -194,13 +194,13 @@ function BuildFlow({ territory }: { territory: Territory | null }) {
             </div>
 
             {success && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     {success}
                 </p>
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

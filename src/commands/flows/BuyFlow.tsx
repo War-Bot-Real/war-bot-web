@@ -65,7 +65,7 @@ function BuyFlow() {
     };
 
     return (
-        <div className="command-flow buy-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <label>
                     Item
@@ -118,11 +118,11 @@ function BuyFlow() {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
 
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

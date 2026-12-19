@@ -55,7 +55,7 @@ function GiveFlow({ nation }: GiveFlowProps) {
     };
 
     return (
-        <div className="command-flow give-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <label>
                     Nation
@@ -113,11 +113,11 @@ function GiveFlow({ nation }: GiveFlowProps) {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
 
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

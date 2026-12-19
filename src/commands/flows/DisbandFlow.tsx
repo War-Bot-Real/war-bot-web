@@ -43,14 +43,14 @@ function DisbandFlow({territory}: {territory: string | null}) {
     };
 
     return (
-        <div className="command-flow disband-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <div>
-                  <label className="unit-header">
+                  <label className="field-heading">
                       Unit
                   </label>
                   <label>
-                      <span className="unit-labels"> {selectedUnits.length > 0 ? selectedUnits[0] : "Not Selected"} </span>
+                      <span className="chip-list"> {selectedUnits.length > 0 ? selectedUnits[0] : "Not Selected"} </span>
                   </label>
                 </div>
 
@@ -72,11 +72,11 @@ function DisbandFlow({territory}: {territory: string | null}) {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
 
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

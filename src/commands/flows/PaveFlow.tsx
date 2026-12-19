@@ -168,9 +168,9 @@ function PaveFlow({ selection }: { selection: Selection }) {
         : [];
 
     return (
-        <div className="command-flow pave-flow">
+        <div className="command-panel">
             <h2 className="command-title">Pave Rail</h2>
-            <p className="command-subtitle">
+            <p className="command-description">
                 Select a territory to view it's prices, or two territories
                 to pave rail between them. You can also enter territory names.
             </p>
@@ -206,7 +206,7 @@ function PaveFlow({ selection }: { selection: Selection }) {
                     {!hasCurrentPrices ? (
                         <p>Loading prices...</p>
                     ) : priceResult.error ? (
-                        <p className="command-error">{priceResult.error}</p>
+                        <p className="command-feedback command-feedback--error">{priceResult.error}</p>
                     ) : currentPriceEntries.length > 0 ? (
                         <div className="command-list">
                             {currentPriceEntries.map(([name, value]) => (
@@ -239,10 +239,10 @@ function PaveFlow({ selection }: { selection: Selection }) {
             </button>
 
             {visiblePaveResult?.success && (
-                <p className="command-success">{visiblePaveResult.success}</p>
+                <p className="command-feedback command-feedback--success">{visiblePaveResult.success}</p>
             )}
             {visiblePaveResult?.error && (
-                <p className="command-error">{visiblePaveResult.error}</p>
+                <p className="command-feedback command-feedback--error">{visiblePaveResult.error}</p>
             )}
         </div>
     );

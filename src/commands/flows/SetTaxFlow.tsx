@@ -39,7 +39,7 @@ function SetTaxFlow() {
     };
 
     return (
-        <div className="command-flow set-tax-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <label htmlFor="tax-rate">
                     Tax Rate (%)
@@ -66,13 +66,13 @@ function SetTaxFlow() {
             </div>
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}
 
             {success && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     {success}
                 </p>
             )}

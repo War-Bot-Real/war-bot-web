@@ -144,8 +144,8 @@ function TopFlow() {
     category[0].toUpperCase() + category.slice(1);
 
   return (
-    <div className="command-flow top-flow">
-      <div className="top-toolbar">
+    <div className="command-panel">
+      <div className="toolbar">
         <div>
           <h2 className="top-heading">Nation Rankings</h2>
           <p className="top-description">
@@ -160,6 +160,7 @@ function TopFlow() {
           Ranking category
 
           <select
+            className="control--spaced"
             id="top-category"
             value={category}
             onChange={event => setCategory(event.target.value)}
@@ -178,7 +179,7 @@ function TopFlow() {
           Loading rankings...
         </p>
       ) : error ? (
-        <p className="command-error">
+        <p className="command-feedback command-feedback--error">
           {error}
         </p>
       ) : rankings.length === 0 ? (
@@ -186,8 +187,13 @@ function TopFlow() {
           No rankings found.
         </p>
       ) : (
-        <div className="top-table-wrap">
-          <table className="top-table">
+        <div className="table-wrap">
+          <table className="table">
+            <colgroup>
+              <col className="table__column--narrow" />
+              <col className="table__column--wide" />
+              <col />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">Rank</th>

@@ -37,8 +37,8 @@ function EnemyFlow({ nation }: EnemyFlowProps) {
     };
 
     return (
-        <div className="command-flow enemy-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Make a country your enemy, meaning if they enter your airspace you will shoot their aircraft down. (This is by default true for nations you're at war with).
             </p>
 
@@ -64,13 +64,13 @@ function EnemyFlow({ nation }: EnemyFlowProps) {
             </div>
 
             {succeeded && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     You have made {nationName} an enemy. Their aircraft will be shot down if they enter your airspace.
                 </p>
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

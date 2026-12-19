@@ -88,7 +88,7 @@ function TerritoryFlow({territory}: TerritoryFlowProps) {
                 <strong>Buildings:</strong>{" "}
                 {buildingNames.length ? buildingNames.join(", ") : "None"}
             </p>
-            {buildingError && <p className="command-error">{buildingError}</p>}
+            {buildingError && <p className="command-feedback command-feedback--error">{buildingError}</p>}
 
             <p>
                 <strong>Coal:</strong>{" "}

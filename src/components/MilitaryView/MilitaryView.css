@@ -3,6 +3,10 @@
     z-index: 1;
 }
 
+.military-view > .selector-trigger {
+    text-align: center;
+}
+
 .military-view-open {
     z-index: 1001;
 }

@@ -37,8 +37,8 @@ function TrustFlow({ nation }: TrustFlowProps) {
     };
 
     return (
-        <div className="command-flow trust-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 By trusting a nation, you allow them to move troops through you and use your railroads. This is a unilateral diplomatic action, meaning they do not need to agree.
             </p>
 
@@ -64,13 +64,13 @@ function TrustFlow({ nation }: TrustFlowProps) {
             </div>
 
             {succeeded && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     You are now trusting {nationName}.
                 </p>
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

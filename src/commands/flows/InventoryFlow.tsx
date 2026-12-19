@@ -22,7 +22,7 @@ function InventoryFlow() {
     }
 
     return (
-        <div className="command-flow inventory-flow">
+        <div className="command-panel">
             {Object.entries(inventory).length === 0 ? (
                 <p className="command-empty">
                     You have nothing in your inventory!

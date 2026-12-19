@@ -26,7 +26,7 @@ function BalanceFlow() {
     }
 
     return (
-        <div className="command-flow balance-flow">
+        <div className="command-panel">
             <div className="command-list">
                 <div className="command-row">
                     <span>Balance</span>

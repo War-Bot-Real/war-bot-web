@@ -216,18 +216,18 @@ function ShopFlow({ nation }: ShopFlowProps) {
   const renderPrice = (
     itemData: ShopItem
   ) => (
-    <div className="shop-price">
+    <div className="price">
       <span>
         ${itemData.Money.toLocaleString()} / unit
       </span>
 
       {itemData.Iron !== undefined &&
         itemData.Iron > 0 && (
-          <span className="shop-resource">
+          <span className="resource">
             <img
               src={ironIcon}
               alt="Iron"
-              className="shop-resource-icon"
+              className="icon"
             />
             {itemData.Iron}
           </span>
@@ -235,11 +235,11 @@ function ShopFlow({ nation }: ShopFlowProps) {
 
       {itemData.Steel !== undefined &&
         itemData.Steel > 0 && (
-          <span className="shop-resource">
+          <span className="resource">
             <img
               src={steelIcon}
               alt="Steel"
-              className="shop-resource-icon"
+              className="icon"
             />
             {itemData.Steel}
           </span>
@@ -261,7 +261,7 @@ function ShopFlow({ nation }: ShopFlowProps) {
   }
 
   return (
-    <div className="command-flow shop-flow">
+    <div className="command-panel">
       {canPurchase &&
         balance !== null && (
           <div
@@ -280,12 +280,12 @@ function ShopFlow({ nation }: ShopFlowProps) {
                 maximumFractionDigits: 2,
               })}
             </span>
-            <span className="shop-resource">
-              <img src={ironIcon} alt="Iron" className="shop-resource-icon" />
+            <span className="resource">
+              <img src={ironIcon} alt="Iron" className="icon" />
               Iron: {ironBalance === null ? "Unavailable" : ironBalance.toLocaleString()}
             </span>
-            <span className="shop-resource">
-              <img src={steelIcon} alt="Steel" className="shop-resource-icon" />
+            <span className="resource">
+              <img src={steelIcon} alt="Steel" className="icon" />
               Steel: {steelBalance === null ? "Unavailable" : steelBalance.toLocaleString()}
             </span>
           </div>
@@ -295,8 +295,8 @@ function ShopFlow({ nation }: ShopFlowProps) {
 
       {Object.entries(shop).map(
         ([category, items]) => (
-          <section key={category}>
-            <h3 className="command-section-title">{category}</h3>
+          <section className="section-card" key={category}>
+            <h3 className="section-card-heading">{category}</h3>
 
             {Object.entries(items).map(
               ([item, rawItemData]) => {
@@ -306,10 +306,10 @@ function ShopFlow({ nation }: ShopFlowProps) {
                 if (!canPurchase) {
                   return (
                     <div
-                      className="shop-item"
+                      className="item-row"
                       key={item}
                     >
-                      <div className="shop-item-info">
+                      <div className="item-details">
                         <span>{item}</span>
 
                         {renderPrice(
@@ -339,10 +339,10 @@ function ShopFlow({ nation }: ShopFlowProps) {
 
                 return (
                   <div
-                    className="shop-item"
+                    className="item-row"
                     key={item}
                   >
-                    <div className="shop-item-info">
+                    <div className="item-details">
                       <span>{item}</span>
 
                       {renderPrice(
@@ -380,7 +380,7 @@ function ShopFlow({ nation }: ShopFlowProps) {
                       }
                     />
 
-                    <div className="shop-item-quantity">
+                    <div className="quantity-control">
                       <button
                         type="button"
                         onClick={() =>
@@ -475,6 +475,7 @@ function ShopFlow({ nation }: ShopFlowProps) {
                     </div>
 
                     <button
+                      className="item-action"
                       onClick={() =>
                         handleBuy(
                           item,

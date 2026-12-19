@@ -59,7 +59,7 @@ function AttackFlow({terrInput}: {terrInput: Territory | null}) {
     };
 
     return (
-        <div className="command-flow attack-flow">
+        <div className="command-panel">
             <div className="command-form">
                 <label>
                     Territory
@@ -77,13 +77,13 @@ function AttackFlow({terrInput}: {terrInput: Territory | null}) {
                 </label>
 
                 <div>
-                  <label className="unit-header">
+                  <label className="field-heading">
                       Units
                   </label>
-                  <label className="unit-labels">
+                  <label className="chip-list">
                       {
                         selectedUnits.length === 0 ? "None Selected" : selectedUnits.map((unit) => 
-                          <span className="unit-label"> {unit} </span>
+                          <span className="chip"> {unit} </span>
                         ) 
                       } 
                   </label>
@@ -107,11 +107,11 @@ function AttackFlow({terrInput}: {terrInput: Territory | null}) {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
 
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

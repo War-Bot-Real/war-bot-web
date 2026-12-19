@@ -46,7 +46,7 @@ function CollectFlow() {
     }
 
     return (
-        <div className="command-flow income-flow">
+        <div className="command-panel">
             <h2 className="command-title">Income Collected</h2>
             <div className="command-list">
                 <div className="command-row">
@@ -101,7 +101,7 @@ function CollectFlow() {
                 ))}
             </div>
             <br/>
-            <p className="command-subtitle income-period">
+            <p className="command-description income-period">
                 Collected over the past {formatTime(result["Collected Until"] - result["Collected From"])}
             </p>
         </div>

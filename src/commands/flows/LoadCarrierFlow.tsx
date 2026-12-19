@@ -53,16 +53,16 @@ function LoadCarrierFlow() {
     };
 
     return (
-        <div className="command-flow load-carrier-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Load units onto a naval carrier.
             </p>
 
             <div className="command-form">
                 <div>
-                    <label className="unit-header">Carrier</label>
+                    <label className="field-heading">Carrier</label>
                     <label>
-                        <span className="unit-labels">
+                        <span className="chip-list">
                             {carrier.length > 0 ? carrier[0] : "Not Selected"}
                         </span>
                     </label>
@@ -83,9 +83,9 @@ function LoadCarrierFlow() {
                 />
 
                 <div>
-                    <label className="unit-header">Units</label>
+                    <label className="field-heading">Units</label>
                     <label>
-                        <span className="unit-labels">
+                        <span className="chip-list">
                             {units.length === 0
                                 ? "None Selected"
                                 : units.join(", ")}
@@ -115,10 +115,10 @@ function LoadCarrierFlow() {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

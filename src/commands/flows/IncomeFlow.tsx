@@ -22,7 +22,7 @@ function IncomeFlow() {
     }
 
     return (
-        <div className="command-flow income-flow">
+        <div className="command-panel">
             <h2 className="command-title">Income by Territory</h2>
 
             <div className="command-list">

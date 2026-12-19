@@ -30,8 +30,8 @@ function NapFlow({ nation }: NapFlowProps) {
     };
 
     return (
-        <div className="command-flow nap-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Propose a non-aggression pact. Both nations must agree, and a pact prevents you from attacking each other.
             </p>
 
@@ -57,7 +57,7 @@ function NapFlow({ nation }: NapFlowProps) {
             </div>
 
             {accepted !== null && (
-                <p className="command-success">
+                <p className="command-feedback command-feedback--success">
                     {accepted
                         ? `You have agreed to a permanent non-aggression pact with ${nationName}.`
                         : `Sent a non-aggression pact request to ${nationName}.`}
@@ -65,7 +65,7 @@ function NapFlow({ nation }: NapFlowProps) {
             )}
 
             {error && (
-                <p className="command-error">
+                <p className="command-feedback command-feedback--error">
                     {error}
                 </p>
             )}

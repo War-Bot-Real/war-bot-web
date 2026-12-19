@@ -59,7 +59,7 @@ function ForcesFlow({ domain, selectedTerritory }: ForcesFlowProps) {
 
     if (error) {
         return (
-            <div className="command-flow forces-flow">
+            <div className="command-panel">
                 <p className="command-empty">{error}</p>
             </div>
         );
@@ -67,7 +67,7 @@ function ForcesFlow({ domain, selectedTerritory }: ForcesFlowProps) {
 
     if (forces === null) {
         return (
-            <div className="command-flow forces-flow">
+            <div className="command-panel">
                 <p>{loadingText}</p>
             </div>
         );
@@ -81,8 +81,8 @@ function ForcesFlow({ domain, selectedTerritory }: ForcesFlowProps) {
     );
 
     return (
-        <div className="command-flow forces-flow">
-            <div className="forces-filters">
+        <div className="command-panel">
+            <div className="toolbar toolbar--start filter-bar">
                 <label>Territory <select value={territoryFilter} onChange={event => setTerritoryFilter(event.target.value)}>
                     <option value="All">{selectedTerritory ? `Selected on map: ${selectedTerritory}` : "All territories"}</option>
                     {allTerritories.map(([name]) => <option key={name} value={name}>{name}</option>)}

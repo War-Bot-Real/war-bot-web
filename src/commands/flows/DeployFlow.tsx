@@ -119,8 +119,8 @@ const displayUnitName = (entered: string): string => {
     };
 
     return (
-        <div className="command-flow deploy-flow">
-            <p className="command-subtitle">Deploy a unit in a territory you own.</p>
+        <div className="command-panel">
+            <p className="command-description">Deploy a unit in a territory you own.</p>
             <div className="command-form">
                 <label htmlFor="deploy-unit">Unit Type</label>
                 <SearchDropdown
@@ -184,8 +184,8 @@ const displayUnitName = (entered: string): string => {
                     {loading ? "Deploying..." : "Deploy"}
                 </button>
             </div>
-            {success && <p className="command-success">{success}</p>}
-            {error && <p className="command-error">{error}</p>}
+            {success && <p className="command-feedback command-feedback--success">{success}</p>}
+            {error && <p className="command-feedback command-feedback--error">{error}</p>}
         </div>
     );
 }

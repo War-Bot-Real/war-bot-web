@@ -115,15 +115,15 @@ function TheatersFlow() {
     );
 
     return (
-        <div className="command-flow theaters-flow">
-            {deleteError && <p className="command-error">{deleteError}</p>}
+        <div className="command-panel">
+            {deleteError && <p className="command-feedback command-feedback--error">{deleteError}</p>}
             {error ? (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             ) : theaters === null ? (
                 <p>Loading theaters...</p>
             ) : (
                 <>
-                    <div className="theaters-toolbar">
+                    <div className="toolbar">
                         <strong>
                             {theaters.length}{" "}
                             {theaters.length === 1 ? "theater" : "theaters"}
@@ -142,14 +142,14 @@ function TheatersFlow() {
                     ) : visibleTheaters?.length === 0 ? (
                         <p className="command-empty">No matching theaters.</p>
                     ) : (
-                        <div className="theaters-grid">
+                        <div className="card-grid card-grid--wide">
                             {visibleTheaters?.map((theater) => (
-                                <article className="theater-card" key={theater.name}>
-                                    <header className="theater-card-header">
+                                <article className="card" key={theater.name}>
+                                    <header className="card-header">
                                         <h3>{theater.name}</h3>
                                         <button
                                             type="button"
-                                            className="theater-delete-button"
+                                            className="icon-button"
                                             aria-label={`Delete ${theater.name} theater`}
                                             title={`Delete ${theater.name}`}
                                             disabled={deletingTheater !== null}
@@ -158,8 +158,8 @@ function TheatersFlow() {
                                             <img src="/trash_can.png" alt="" />
                                         </button>
                                     </header>
-                                    <div className="theater-lists">
-                                        <section>
+                                    <div className="card-content-grid">
+                                        <section className="card-content">
                                             <h4>Seas</h4>
                                             {theater.seas.length > 0 ? (
                                                 <ul>
@@ -171,7 +171,7 @@ function TheatersFlow() {
                                                 <p>None</p>
                                             )}
                                         </section>
-                                        <section>
+                                        <section className="card-content">
                                             <h4>Territories</h4>
                                             {theater.territories.length > 0 ? (
                                                 <ul>

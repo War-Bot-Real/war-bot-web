@@ -67,8 +67,8 @@ function CedeFlow({ territory, nation }: CedeFlowProps) {
     };
 
     return (
-        <div className="command-flow cede-flow">
-            <p className="command-subtitle">
+        <div className="command-panel">
+            <p className="command-description">
                 Transfer ownership of a territory to another nation.
             </p>
 
@@ -114,10 +114,10 @@ function CedeFlow({ territory, nation }: CedeFlowProps) {
             </div>
 
             {success && (
-                <p className="command-success">{success}</p>
+                <p className="command-feedback command-feedback--success">{success}</p>
             )}
             {error && (
-                <p className="command-error">{error}</p>
+                <p className="command-feedback command-feedback--error">{error}</p>
             )}
         </div>
     );

@@ -47,7 +47,7 @@ function BordersFlow({ selection }: { selection: Selection }) {
 
     if (selection === null) {
         return (
-            <div className="command-flow borders-flow">
+            <div className="command-panel">
                 <p className="command-empty">
                     Select a territory or nation on the map to see its borders.
                 </p>
@@ -57,7 +57,7 @@ function BordersFlow({ selection }: { selection: Selection }) {
 
     if (selection.type === "tiles") {
         return (
-            <div className="command-flow borders-flow">
+            <div className="command-panel">
                 <p className="command-empty">
                     Borders can be viewed for one territory or nation at a
                     time. Select a single territory or nation.
@@ -68,7 +68,7 @@ function BordersFlow({ selection }: { selection: Selection }) {
 
     if (selection.type === "tile" && selection.tile.type !== "territory") {
         return (
-            <div className="command-flow borders-flow">
+            <div className="command-panel">
                 <p className="command-empty">
                     Select a territory or nation to view its borders.
                 </p>
@@ -81,7 +81,7 @@ function BordersFlow({ selection }: { selection: Selection }) {
     }
 
     return (
-        <div className="command-flow borders-flow">
+        <div className="command-panel">
             <h2 className="command-title">Borders of {name}</h2>
 
             <div className="command-list">

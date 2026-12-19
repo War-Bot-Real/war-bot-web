@@ -25,21 +25,21 @@ function TerritoriesFlow({ nation }: TerritoriesFlowProps) {
 
   if (!nation) return <p>Select a nation to view its territories.</p>;
   if (loading) return <p>Loading territories...</p>;
-  if (error) return <p className="command-error">{error}</p>;
+  if (error) return <p className="command-feedback command-feedback--error">{error}</p>;
 
   const visible = territories.filter(t => t.name.toLowerCase().includes(search.toLowerCase()));
-  return <div className="command-flow territories-flow">
-    <div className="territories-toolbar">
+  return <div className="command-panel">
+    <div className="toolbar">
       <strong>{nation} — {territories.length} territories</strong>
       <input aria-label="Search territories" placeholder="Search territories..." value={search} onChange={e => setSearch(e.target.value)} />
     </div>
     {visible.length === 0 ? <p className="command-empty">No matching territories.</p> :
-      <div className="territories-grid">
-        {visible.map(territory => <article className="territory-card" key={territory.name}>
-          <h3>{territory.name}</h3>
-          <div><span>Population</span><strong>{territory.population.toLocaleString()}</strong></div>
-          <div><span>Coastal</span><strong>{territory.coast.length ? "Yes" : "No"}</strong></div>
-          <div><span>Buildings</span><strong>{territory.buildings.length ? territory.buildings.map(building => building.Name).join(", ") : "None"}</strong></div>
+      <div className="card-grid">
+        {visible.map(territory => <article className="card card--compact" key={territory.name}>
+          <h3 className="card-title">{territory.name}</h3>
+          <div className="card-row"><span>Population</span><strong className="card-row-value">{territory.population.toLocaleString()}</strong></div>
+          <div className="card-row"><span>Coastal</span><strong className="card-row-value">{territory.coast.length ? "Yes" : "No"}</strong></div>
+          <div className="card-row"><span>Buildings</span><strong className="card-row-value">{territory.buildings.length ? territory.buildings.map(building => building.Name).join(", ") : "None"}</strong></div>
         </article>)}
       </div>}
   </div>;
