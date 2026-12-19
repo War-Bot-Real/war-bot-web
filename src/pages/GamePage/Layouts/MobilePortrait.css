@@ -149,6 +149,46 @@
         padding: 6px;
     }
 
+    .item-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 10px 8px;
+    }
+
+    .item-row input[type="range"] {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0;
+    }
+
+    .quantity-control {
+        grid-template-columns: 26px 48px 26px;
+    }
+
+    .quantity-control button {
+        width: 26px;
+        min-width: 26px;
+        min-height: 30px;
+        font-size: 0.9em;
+    }
+
+    .quantity-control input[type="number"] {
+        width: 48px;
+        font-size: 0.9em;
+        padding: 4px 2px;
+    }
+
+    .item-action {
+        width: auto;
+        min-width: 0;
+        min-height: 30px;
+        padding: 5px 8px;
+        font-size: 0.9em;
+        justify-self: start;
+    }
+
     .map-mode-bar button {
         font-size: 0.8em;
         padding: 4px 2px;
