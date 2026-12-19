@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabase";
 import { generateDiscordLink, setUsername } from "../api";
 import "./AccountPage.css";
 import type { Player } from "../types/Player";
+import Flag from "../components/Flag";
 
 type AccountPageProps = {
     onBack: () => void;
@@ -20,6 +21,7 @@ function AccountPage({ onBack, user }: AccountPageProps) {
     const [discordCode, setDiscordCode] = useState<string | null>(null);
     const [discordExpiresAt, setDiscordExpiresAt] = useState<string | null>(null);
     const [discordError, setDiscordError] = useState("");
+    const nation = user?.nation || null;
 
     useEffect(() => {
         const loadUser = async () => {
@@ -128,6 +130,17 @@ function AccountPage({ onBack, user }: AccountPageProps) {
                     ) : (
                         <p>Guest Account</p>
                     )}
+                </div>
+
+                <div>
+                    <strong>Nation</strong>
+                    {nation ?
+                    <p>
+                      <Flag code={nation.flag} className="mini-flag"></Flag>
+                      <span>&thinsp;{nation.name}</span>
+                    </p> :
+                      <p>No Nation</p>
+                    }
                 </div>
 
                 <div>

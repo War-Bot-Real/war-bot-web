@@ -10,6 +10,7 @@
 
 .mini-flag {
     display: inline-block;
+    vertical-align: middle;
     width: 22px;
     height: auto;
     flex-shrink: 0;

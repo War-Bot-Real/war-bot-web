@@ -82,7 +82,7 @@ function App() {
 
                 if (nextUser.nation) {
                     const [nextNation, messageResponse] = await Promise.all([
-                        getNation(nextUser.nation),
+                        getNation(nextUser.nation.name),
                         getMessages()
                     ]);
 
