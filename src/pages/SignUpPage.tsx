@@ -74,6 +74,7 @@ function SignUpPage({ onLogin }: SignUpPageProps) {
                     onChange={(event) =>
                         setPassword(event.target.value)
                     }
+                    autoComplete="new-password"
                     required
                 />
 
