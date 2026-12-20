@@ -41,12 +41,14 @@ interface OutputPanelProps {
     selection: Selection;
     activeCommand: string | null;
     nation: Nation | null;
+    nations: Nation[];
 }
 
 function OutputPanel({
     selection,
     activeCommand,
     nation,
+    nations
 }: OutputPanelProps) {
     const selectedTerritory =
         selection?.type === "tile" && selection.tile.type === "territory"
@@ -222,7 +224,7 @@ function OutputPanel({
                     <p>Sea</p>
                 </>
             ) : selection?.type === "nation" ? (
-                <NationFlow nation={selection.nation}/>
+                <NationFlow nation={selection.nation} nations={nations}/>
             ) : selection?.type === "tiles" ? (
                 <TerritoriesInfo tiles={selection.tiles} />
             ) : (

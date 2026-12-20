@@ -15,6 +15,7 @@ export interface Nation {
         "Allies": string[];
         "Trusted": string[];
         "Non-Aggression Pacts": string[];
+        "Enemies": string[];
     };
     game: unknown;
     ruler: unknown;

@@ -143,6 +143,7 @@ function MobilePortrait({
                         selection={selection}
                         activeCommand={activeCommand}
                         nation={nation}
+                        nations={nations}
                     />
                 </div>
 

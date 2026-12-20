@@ -128,6 +128,7 @@ function Desktop({
                     selection={selection}
                     activeCommand={activeCommand}
                     nation={nation}
+                    nations={nations}
                 />
 
                 <CommandPanel
