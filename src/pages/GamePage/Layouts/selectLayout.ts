@@ -39,6 +39,8 @@ export interface LayoutProps {
     setNationSelectMode: (value: boolean) => void;
     multiSelectMode: boolean;
     setMultiSelectMode: (value: boolean) => void;
+    zoomResetKey: number;
+    resetZoom: () => void;
 }
 
 export const LayoutConstants = {

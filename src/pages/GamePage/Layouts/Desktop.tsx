@@ -39,7 +39,9 @@ function Desktop({
     nationSelectMode,
     setNationSelectMode,
     multiSelectMode,
-    setMultiSelectMode
+    setMultiSelectMode,
+    zoomResetKey,
+    resetZoom
 }: LayoutProps) {
     const [mapDimensions, setMapDimensions] = useState({ width: 847, height: 672 });
     const [mapPanelWidth, setMapPanelWidth] = useState(600);
@@ -79,7 +81,7 @@ function Desktop({
                         setMultiSelectMode={setMultiSelectMode}
                         onReload={updateMap}
                         onDeselectAll={() => setSelection(null)}
-                        onResetZoom={() => {}}
+                        onResetZoom={resetZoom}
                     />
 
                     <GameMap
@@ -97,6 +99,7 @@ function Desktop({
                         gameTime={gameTime}
                         resourceFilter={resourceFilter}
                         buildingFilter={buildingFilter}
+                        zoomResetKey={zoomResetKey}
                     />
                 </div>
 

@@ -45,6 +45,11 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
     const [layout, setLayout] = useState<Layout>();
     const [resourceFilter, setResourceFilter] = useState<ResourceType | null>(null);
     const [buildingFilter, setBuildingFilter] = useState<string | null>(null);
+    const [zoomResetKey, setZoomResetKey] = useState(0);
+
+    const resetZoom = () => {
+        setZoomResetKey((current) => current + 1);
+    };
 
     const { territories, nations, seas, gameTime, mapChanged, updateMap } = useMapData();
 
@@ -171,7 +176,9 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         nationSelectMode,
         setNationSelectMode,
         multiSelectMode,
-        setMultiSelectMode
+        setMultiSelectMode,
+        zoomResetKey,
+        resetZoom
     };
 
     return (

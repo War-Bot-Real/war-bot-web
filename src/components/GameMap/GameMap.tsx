@@ -1,6 +1,6 @@
 import { playUiSound } from "../../sounds";
 import { useEffect, useRef, useState } from "react";
-import { Application, Assets, Sprite, Texture, Graphics } from "pixi.js";
+import { Application, Assets, Container as PixiContainer, Sprite, Texture, Graphics } from "pixi.js";
 
 import "./GameMap.css";
 import { getMapUrl, getMapData, getSeaMapUrl } from "../../api";
@@ -35,6 +35,7 @@ interface GameMapProps {
     gameTime: number;
     resourceFilter?: ResourceType | null;
     buildingFilter?: string | null;
+    zoomResetKey: number;
 }
 
 function buildMapModeImage(
@@ -82,7 +83,8 @@ function GameMap({
     mapMode,
     gameTime,
     resourceFilter = null,
-    buildingFilter = null
+    buildingFilter = null,
+    zoomResetKey
 }: GameMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const lookupRef = useRef<TilePixelLookup | null>(null);
@@ -103,6 +105,9 @@ function GameMap({
         sea: Texture;
     } | null>(null);
 
+    const mapViewportRef = useRef<PixiContainer | null>(null);
+    const fitScaleRef = useRef(1);
+
     useEffect(() => {
         nationSelectModeRef.current = nationSelectMode;
         multiSelectModeRef.current = multiSelectMode;
@@ -116,6 +121,7 @@ function GameMap({
         let cancelled = false;
         let readyFrame: number | null = null;
         let mapIsReady = false;
+        let cleanupInteraction: (() => void) | null = null;
 
         const initialize = async () => {
             const container = containerRef.current;
@@ -146,6 +152,10 @@ function GameMap({
                 container.appendChild(pixiApp.canvas);
                 pixiApp.canvas.style.visibility = "hidden";
 
+                const mapViewport = new PixiContainer();
+                mapViewportRef.current = mapViewport;
+                pixiApp.stage.addChild(mapViewport);
+
                 const [mapUrl, mapData, seaMapUrl] = await Promise.all([getMapUrl(), getMapData(), getSeaMapUrl()]);
                 mapDataRef.current = mapData;
 
@@ -166,7 +176,7 @@ function GameMap({
                 const map = new Sprite(texture);
                 baseMapRef.current = map;
 
-                pixiApp.stage.addChild(map);
+                mapViewport.addChild(map);
 
                 /*
                  * Create a temporary canvas so we can
@@ -181,12 +191,12 @@ function GameMap({
 
                 if (cancelled) return;
 
-                const canvas = document.createElement("canvas");
+                const imageCanvas = document.createElement("canvas");
 
-                canvas.width = image.naturalWidth;
-                canvas.height = image.naturalHeight;
+                imageCanvas.width = image.naturalWidth;
+                imageCanvas.height = image.naturalHeight;
 
-                const context = canvas.getContext("2d");
+                const context = imageCanvas.getContext("2d");
 
                 if (!context) {
                     throw new Error(
@@ -196,7 +206,7 @@ function GameMap({
 
                 context.drawImage(image, 0, 0);
 
-                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                const imageData = context.getImageData(0, 0, imageCanvas.width, imageCanvas.height);
 
                 /*
                  * Build the pixel → tile lookup.
@@ -206,7 +216,7 @@ function GameMap({
 
                 lookupRef.current = lookup;
 
-                console.log(`Tile lookup built: ${canvas.width} × ${canvas.height}`);
+                console.log(`Tile lookup built: ${imageCanvas.width} × ${imageCanvas.height}`);
 
                 /*
                  * Build the map mode images.
@@ -247,7 +257,7 @@ function GameMap({
 
                 mapModeRef.current = mapModeSprite;
 
-                pixiApp.stage.addChild(mapModeSprite);
+                mapViewport.addChild(mapModeSprite);
 
                 const borders = new Graphics();
                 const { width, height, tileIds } = lookup;
@@ -285,52 +295,69 @@ function GameMap({
                 }
 
                 borders.stroke({ color: 0x000000, pixelLine: true });
-                pixiApp.stage.addChild(borders);
+                mapViewport.addChild(borders);
 
-                /*
-                 * Resize both map layers so that the
-                 * entire map fits inside the container
-                 * while preserving its aspect ratio.
-                 */
-                const resizeMap = () => {
-                    const containerWidth = container.clientWidth;
-
-                    const containerHeight = container.clientHeight;
-
-                    if (containerWidth <= 0 || containerHeight <= 0) {
-                        return;
+                const clampPosition = (
+                    position: number,
+                    mapSize: number,
+                    containerSize: number,
+                ) => {
+                    if (mapSize <= containerSize) {
+                        return (containerSize - mapSize) / 2;
                     }
 
-                    const scaleX = containerWidth / lookup.width;
+                    return Math.max(containerSize - mapSize, Math.min(0, position));
+                };
 
-                    const scaleY = containerHeight / lookup.height;
+                const clampViewport = () => {
+                    const scale = mapViewport.scale.x;
 
-                    const scale = Math.min(scaleX, scaleY);
+                    mapViewport.position.set(
+                        clampPosition(
+                            mapViewport.position.x,
+                            lookup.width * scale,
+                            container.clientWidth,
+                        ),
+                        clampPosition(
+                            mapViewport.position.y,
+                            lookup.height * scale,
+                            container.clientHeight,
+                        ),
+                    );
+                };
 
-                    const mapWidth =
-                        lookup.width * scale;
+                const minScale = () => fitScaleRef.current;
+                const maxScale = () => fitScaleRef.current * 4;
 
-                    const mapHeight =
-                        lookup.height * scale;
+                let hasInitialFit = false;
 
-                    const x =
-                        (containerWidth - mapWidth) / 2;
+                const resizeMap = () => {
+                    const containerWidth = container.clientWidth;
+                    const containerHeight = container.clientHeight;
 
-                    const y =
-                        (containerHeight - mapHeight) / 2;
+                    if (containerWidth <= 0 || containerHeight <= 0) return;
 
-                    map.scale.set(scale);
-                    map.position.set(x, y);
+                    const previousZoom = hasInitialFit
+                        ? mapViewport.scale.x / fitScaleRef.current
+                        : 1;
 
-                    mapModeSprite.scale.set(scale);
-                    mapModeSprite.position.set(x, y);
+                    const fitScale = Math.min(
+                        containerWidth / lookup.width,
+                        containerHeight / lookup.height,
+                    );
 
-                    borders.scale.set(scale);
-                    borders.position.set(x, y);
+                    fitScaleRef.current = fitScale;
+                    hasInitialFit = true;
+
+                    const scale = fitScale * Math.max(1, Math.min(4, previousZoom));
+
+                    mapViewport.scale.set(scale);
+                    clampViewport();
 
                     if (!mapIsReady && readyFrame === null) {
                         readyFrame = requestAnimationFrame(() => {
                             readyFrame = null;
+
                             if (!cancelled) {
                                 mapIsReady = true;
                                 pixiApp.canvas.style.visibility = "visible";
@@ -340,65 +367,70 @@ function GameMap({
                     }
                 };
 
-                /*
-                 * Resize immediately.
-                 */
+                // Fit the map initially and whenever its container changes size.
                 resizeMap();
-
-                /*
-                 * Resize whenever the map container
-                 * changes size.
-                 */
-                resizeObserver = new ResizeObserver(
-                    resizeMap,
-                );
-
+                resizeObserver = new ResizeObserver(resizeMap);
                 resizeObserver.observe(container);
 
-                /*
-                 * Handle clicks on the original map.
-                 */
-                map.eventMode = "static";
-                map.cursor = "pointer";
+                const canvas = pixiApp.canvas;
+                canvas.style.touchAction = "none";
+                canvas.style.cursor = "grab";
 
-                map.on("pointerdown", (event) => {
-                    const lookup =
-                        lookupRef.current;
+                const getPointerPosition = (event: PointerEvent | WheelEvent) => {
+                    const rect = canvas.getBoundingClientRect();
 
-                    if (!lookup) return;
+                    return {
+                        x: event.clientX - rect.left,
+                        y: event.clientY - rect.top,
+                    };
+                };
 
-                    /*
-                     * getLocalPosition(map) converts the
-                     * displayed/scaled coordinates back
-                     * into the original map's coordinate
-                     * system.
-                     */
-                    const position =
-                        event.getLocalPosition(map);
+                // Zoom around a point while keeping that point stationary.
+                const zoomAt = (x: number, y: number, factor: number) => {
+                    const oldScale = mapViewport.scale.x;
+                    const newScale = Math.max(
+                        minScale(),
+                        Math.min(maxScale(), oldScale * factor),
+                    );
 
-                    const x = Math.floor(position.x);
-                    const y = Math.floor(position.y);
+                    if (newScale === oldScale) return;
+
+                    const worldX = (x - mapViewport.position.x) / oldScale;
+                    const worldY = (y - mapViewport.position.y) / oldScale;
+
+                    mapViewport.scale.set(newScale);
+                    mapViewport.position.set(
+                        x - worldX * newScale,
+                        y - worldY * newScale,
+                    );
+
+                    clampViewport();
+                };
+
+                const selectTileAt = (
+                    x: number,
+                    y: number,
+                    modifiers: TerritoryClickModifiers,
+                ) => {
+                    const scale = mapViewport.scale.x;
+                    const mapX = Math.floor((x - mapViewport.position.x) / scale);
+                    const mapY = Math.floor((y - mapViewport.position.y) / scale);
 
                     if (
-                        x < 0 ||
-                        x >= lookup.width ||
-                        y < 0 ||
-                        y >= lookup.height
+                        mapX < 0 ||
+                        mapX >= lookup.width ||
+                        mapY < 0 ||
+                        mapY >= lookup.height
                     ) {
                         return;
                     }
 
-                    const index =
-                        y * lookup.width + x;
+                    const index = mapY * lookup.width + mapX;
+                    const tileIndex = lookup.tileIds[index];
 
-                    const territoryIndex =
-                        lookup.tileIds[index];
+                    if (tileIndex === -1) return;
 
-                    if (territoryIndex === -1) {
-                        return;
-                    }
-
-                    const tile = lookup.tiles[territoryIndex];
+                    const tile = lookup.tiles[tileIndex];
 
                     if (tile.type === "sea" && currentMapModeRef.current !== "sea") {
                         return;
@@ -406,16 +438,232 @@ function GameMap({
 
                     tileClickedRef.current(
                         tile,
-                        {
-                            ctrlKey: event.ctrlKey,
-                            shiftKey: event.shiftKey,
-                        },
+                        modifiers,
                         nationSelectModeRef.current,
-                        multiSelectModeRef.current
+                        multiSelectModeRef.current,
                     );
                     playUiSound("/click_territory.wav");
-                });
+                };
 
+                type ActivePointer = {
+                    x: number;
+                    y: number;
+                    startX: number;
+                    startY: number;
+                    pointerType: string;
+                    moved: boolean;
+                };
+
+                const activePointers = new Map<number, ActivePointer>();
+                let suppressClick = false;
+
+                let mouseDrag: {
+                    pointerId: number;
+                    startX: number;
+                    startY: number;
+                    startViewportX: number;
+                    startViewportY: number;
+                    moved: boolean;
+                } | null = null;
+
+                let pinchState: {
+                    distance: number;
+                    midpointX: number;
+                    midpointY: number;
+                } | null = null;
+
+                const getPinchData = () => {
+                    const pointers = Array.from(activePointers.values()).slice(0, 2);
+
+                    if (pointers.length !== 2) return null;
+
+                    const [first, second] = pointers;
+
+                    return {
+                        distance: Math.hypot(
+                            second.x - first.x,
+                            second.y - first.y,
+                        ),
+                        midpointX: (first.x + second.x) / 2,
+                        midpointY: (first.y + second.y) / 2,
+                    };
+                };
+
+                const handleWheel = (event: WheelEvent) => {
+                    event.preventDefault();
+                    const position = getPointerPosition(event);
+                    zoomAt(position.x, position.y, Math.exp(-event.deltaY * 0.001));
+                };
+
+                const handlePointerDown = (event: PointerEvent) => {
+                    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+                    const position = getPointerPosition(event);
+
+                    activePointers.set(event.pointerId, {
+                        ...position,
+                        startX: position.x,
+                        startY: position.y,
+                        pointerType: event.pointerType,
+                        moved: false,
+                    });
+
+                    canvas.setPointerCapture(event.pointerId);
+
+                    if (event.pointerType === "mouse") {
+                        mouseDrag = {
+                            pointerId: event.pointerId,
+                            startX: position.x,
+                            startY: position.y,
+                            startViewportX: mapViewport.position.x,
+                            startViewportY: mapViewport.position.y,
+                            moved: false,
+                        };
+                    }
+
+                    if (event.pointerType === "touch" && activePointers.size >= 2) {
+                        // A multi-touch gesture must never select a tile.
+                        suppressClick = true;
+                        mouseDrag = null;
+                        pinchState = getPinchData();
+                    }
+
+                    canvas.style.cursor = "grabbing";
+                };
+
+                const handlePointerMove = (event: PointerEvent) => {
+                    const pointer = activePointers.get(event.pointerId);
+                    if (!pointer) return;
+
+                    const position = getPointerPosition(event);
+                    const moved = Math.hypot(
+                        position.x - pointer.startX,
+                        position.y - pointer.startY,
+                    ) > 4;
+
+                    activePointers.set(event.pointerId, {
+                        ...pointer,
+                        ...position,
+                        moved: pointer.moved || moved,
+                    });
+
+                    // Two-finger pinch zoom and pan.
+                    if (event.pointerType === "touch" && activePointers.size >= 2) {
+                        const pinch = getPinchData();
+
+                        if (
+                            !pinch ||
+                            !pinchState ||
+                            pinch.distance <= 0 ||
+                            pinchState.distance <= 0
+                        ) {
+                            return;
+                        }
+
+                        const oldScale = mapViewport.scale.x;
+                        const newScale = Math.max(
+                            minScale(),
+                            Math.min(
+                                maxScale(),
+                                oldScale * (pinch.distance / pinchState.distance),
+                            ),
+                        );
+
+                        const worldX =
+                            (pinchState.midpointX - mapViewport.position.x) / oldScale;
+                        const worldY =
+                            (pinchState.midpointY - mapViewport.position.y) / oldScale;
+
+                        mapViewport.scale.set(newScale);
+                        mapViewport.position.set(
+                            pinch.midpointX - worldX * newScale,
+                            pinch.midpointY - worldY * newScale,
+                        );
+
+                        clampViewport();
+                        pinchState = pinch;
+                        return;
+                    }
+
+                    // Mouse dragging.
+                    if (
+                        event.pointerType === "mouse" &&
+                        mouseDrag &&
+                        mouseDrag.pointerId === event.pointerId
+                    ) {
+                        const dx = position.x - mouseDrag.startX;
+                        const dy = position.y - mouseDrag.startY;
+
+                        if (Math.hypot(dx, dy) > 4) {
+                            mouseDrag.moved = true;
+                        }
+
+                        if (mouseDrag.moved) {
+                            mapViewport.position.set(
+                                mouseDrag.startViewportX + dx,
+                                mouseDrag.startViewportY + dy,
+                            );
+                            clampViewport();
+                        }
+                    }
+                };
+
+                const finishPointer = (event: PointerEvent, allowClick: boolean) => {
+                    const pointer = activePointers.get(event.pointerId);
+                    if (!pointer) return;
+
+                    const position = getPointerPosition(event);
+                    const isClick =
+                        allowClick &&
+                        activePointers.size === 1 &&
+                        !suppressClick &&
+                        !pointer.moved &&
+                        (pointer.pointerType === "touch" ||
+                            (pointer.pointerType === "mouse" &&
+                                mouseDrag?.pointerId === event.pointerId &&
+                                !mouseDrag.moved));
+
+                    if (isClick) {
+                        selectTileAt(position.x, position.y, {
+                            ctrlKey: event.ctrlKey,
+                            shiftKey: event.shiftKey,
+                        });
+                    }
+
+                    activePointers.delete(event.pointerId);
+
+                    if (activePointers.size < 2) {
+                        pinchState = null;
+                    }
+
+                    if (activePointers.size === 0) {
+                        suppressClick = false;
+                        mouseDrag = null;
+                        canvas.style.cursor = "grab";
+                    }
+                };
+
+                const handlePointerUp = (event: PointerEvent) => {
+                    finishPointer(event, true);
+                };
+
+                const handlePointerCancel = (event: PointerEvent) => {
+                    finishPointer(event, false);
+                };
+
+                canvas.addEventListener("wheel", handleWheel, { passive: false });
+                canvas.addEventListener("pointerdown", handlePointerDown);
+                canvas.addEventListener("pointermove", handlePointerMove);
+                canvas.addEventListener("pointerup", handlePointerUp);
+                canvas.addEventListener("pointercancel", handlePointerCancel);
+
+                cleanupInteraction = () => {
+                    canvas.removeEventListener("wheel", handleWheel);
+                    canvas.removeEventListener("pointerdown", handlePointerDown);
+                    canvas.removeEventListener("pointermove", handlePointerMove);
+                    canvas.removeEventListener("pointerup", handlePointerUp);
+                    canvas.removeEventListener("pointercancel", handlePointerCancel);
+                };
             } catch (error) {
                 console.error(
                     "Failed to load map:",
@@ -439,6 +687,10 @@ function GameMap({
                 resizeObserver.disconnect();
                 resizeObserver = null;
             }
+
+            cleanupInteraction?.();
+            cleanupInteraction = null;
+            mapViewportRef.current = null;
 
             if (app) {
                 app.destroy(true);
@@ -510,6 +762,25 @@ function GameMap({
             ? textures.sea
             : textures.regular;
     }, [mapMode, status]);
+
+    useEffect(() => {
+        const viewport = mapViewportRef.current;
+        const lookup = lookupRef.current;
+        const container = containerRef.current;
+
+        if (!viewport || !lookup || !container || status !== "ready") return;
+
+        const scale = fitScaleRef.current;
+
+        const mapWidth = lookup.width * scale;
+        const mapHeight = lookup.height * scale;
+
+        viewport.scale.set(scale);
+        viewport.position.set(
+            (container.clientWidth - mapWidth) / 2,
+            (container.clientHeight - mapHeight) / 2,
+        );
+    }, [zoomResetKey, status]);
 
     return (
         <div
