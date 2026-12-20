@@ -57,11 +57,11 @@ function NationFlow({
             
             <p>
               <strong>Enemies:</strong>{" "}
-              {nation.diplomacy.Enemies.length === 0 ? "None" : nation.diplomacy.Enemies.map(enemy => {
+              {nation.diplomacy.Enemies?.length > 0 ? nation.diplomacy.Enemies.map(enemy => {
                 return <>
                   <Flag className="mini-flag" code={nations.find(n => n.name === enemy)?.flag ?? ""}></Flag> {enemy}
                 </>
-              })}
+              }) : "None"}
             </p>
         </>
     );
