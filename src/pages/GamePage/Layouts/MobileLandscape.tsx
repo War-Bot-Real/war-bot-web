@@ -117,14 +117,26 @@ function MobileLandscape({
 
             <section className="game-section">
                 <div className="output-header">
-                    <h2>{commandName}</h2>
-                    <NotificationBar
-                        nation={nation}
-                        messages={messages}
-                        popup={notifPopup}
-                        setPopup={setNotifPopup}
-                    />
-                </div>
+                  <h2>{commandName}</h2>
+
+                  {activeCommand !== null && (
+                      <button
+                          className="close-command"
+                          onClick={() => setActiveCommand(null)}
+                          aria-label="Exit command"
+                          title="Exit command"
+                      >
+                          ×
+                      </button>
+                  )}
+
+                  <NotificationBar
+                      nation={nation}
+                      messages={messages}
+                      popup={notifPopup}
+                      setPopup={setNotifPopup}
+                  />
+              </div>
 
                 <OutputPanel
                     selection={selection}

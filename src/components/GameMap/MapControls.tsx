@@ -16,7 +16,6 @@ interface MapControlsProps {
     setNationSelectMode: (value: boolean) => void;
     multiSelectMode: boolean;
     setMultiSelectMode: (value: boolean) => void;
-
     onReload: () => void;
     onDeselectAll: () => void;
     onResetZoom: () => void;

@@ -1,4 +1,6 @@
 .mobile-landscape {
+    --map-mode-bar-width: 100px;
+
     .game {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
@@ -8,7 +10,7 @@
 
     .map-section {
         display: grid;
-        grid-template-columns: 42px auto;
+        grid-template-columns: var(--map-mode-bar-width) minmax(0, 1fr);
         grid-template-rows: 42px minmax(0, 1fr);
         width: auto;
         min-width: 0;
@@ -62,22 +64,22 @@
     .map-mode-bar {
         grid-column: 1;
         grid-row: 2;
-        width: 42px;
-        height: 100%;
+        width: var(--map-mode-bar-width);
+        height: auto;
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 10px;
         padding: 1px;
+        margin-block: 5px;
         box-sizing: border-box;
         min-height: 0;
     }
 
     .map-mode-bar button {
         flex: 1 1 0;
-        min-width: 0;
-        min-height: 0;
+        height: 100%;
         padding: 1px 1px;
-        font-size: 7px;
+        text-fit: 100px;
         overflow-wrap: anywhere;
     }
 
@@ -101,6 +103,7 @@
     .output-header {
         min-width: 0;
         padding: 0 8px;
+        gap: 8px;
     }
 
     .output-header h2 {
