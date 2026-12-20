@@ -33,11 +33,7 @@
 }
 
 .map-control-button.active {
-    color: #222;
-}
-
-.map-control-button:not(.active) {
-    color: #777;
+    background-color: #c0c0c0;
 }
 
 .map-control-button:disabled {

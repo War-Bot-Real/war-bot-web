@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
     RotateCw,
     Flag as FlagIcon,
@@ -29,12 +31,27 @@ function MapControls({
     onDeselectAll,
     onResetZoom,
 }: MapControlsProps) {
+    const [isReloading, setIsReloading] = useState(false);
+
+    const handleReload = async () => {
+        if (isReloading) return;
+
+        setIsReloading(true);
+
+        try {
+            await onReload();
+        } finally {
+            setIsReloading(false);
+        }
+    };
+
     return (
         <div className="map-controls">
             <MapControlButton
                 icon={RotateCw}
                 label="Reload"
-                onClick={onReload}
+                onClick={handleReload}
+                disabled={isReloading}
             />
 
             <MapControlButton
