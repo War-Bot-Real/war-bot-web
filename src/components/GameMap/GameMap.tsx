@@ -23,10 +23,12 @@ interface GameMapProps {
     seas: Sea[];
     selection: Selection;
     nationSelectMode: boolean;
+    multiSelectMode: boolean;
     tileClicked: (
         tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
+        multiSelectMode: boolean
     ) => void;
     onMapDimensions: (width: number, height: number) => void;
     mapMode: MapMode;
@@ -75,6 +77,7 @@ function GameMap({
     selection,
     tileClicked,
     nationSelectMode,
+    multiSelectMode,
     onMapDimensions,
     mapMode,
     gameTime,
@@ -87,6 +90,7 @@ function GameMap({
     const mapDataRef = useRef<MapData | null>(null);
 
     const nationSelectModeRef = useRef(nationSelectMode);
+    const multiSelectModeRef = useRef(multiSelectMode);
     const tileClickedRef = useRef(tileClicked);
     const currentMapModeRef = useRef(mapMode);
 
@@ -101,9 +105,10 @@ function GameMap({
 
     useEffect(() => {
         nationSelectModeRef.current = nationSelectMode;
+        multiSelectModeRef.current = multiSelectMode;
         tileClickedRef.current = tileClicked;
         currentMapModeRef.current = mapMode;
-    }, [nationSelectMode, tileClicked, mapMode]);
+    }, [nationSelectMode, multiSelectMode, tileClicked, mapMode]);
 
     useEffect(() => {
         let app: Application | null = null;
@@ -406,6 +411,7 @@ function GameMap({
                             shiftKey: event.shiftKey,
                         },
                         nationSelectModeRef.current,
+                        multiSelectModeRef.current
                     );
                     playUiSound("/click_territory.wav");
                 });

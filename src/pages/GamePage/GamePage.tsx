@@ -52,15 +52,20 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
+        multiSelectMode: boolean,
     ) => {
+        const effectiveModifiers: TerritoryClickModifiers = {
+            ctrlKey: modifiers.ctrlKey || multiSelectMode,
+            shiftKey: modifiers.shiftKey || nationSelectMode,
+        };
+
         setSelection((current) =>
             getSelectionAfterTileClick(
                 current,
                 tile,
                 territories,
                 nations,
-                modifiers,
-                nationSelectMode,
+                effectiveModifiers,
             ),
         );
     };

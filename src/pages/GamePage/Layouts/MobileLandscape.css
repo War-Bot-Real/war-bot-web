@@ -46,17 +46,17 @@
     .map-controls {
         top: 6px;
         left: 6px;
-        gap: 4px;
+        gap: 2px;
     }
 
     .map-control-button {
-        width: 30px;
-        height: 30px;
+        width: 24px;
+        height: 24px;
     }
 
     .map-control-button svg {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
     }
 
     .map-mode-bar {

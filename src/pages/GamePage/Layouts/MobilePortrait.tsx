@@ -97,6 +97,7 @@ function MobilePortrait({
                         seas={seas}
                         selection={selection}
                         nationSelectMode={nationSelectMode}
+                        multiSelectMode={multiSelectMode}
                         tileClicked={handleTileClick}
                         onMapDimensions={(width, height) =>
                             setMapDimensions({ width, height })

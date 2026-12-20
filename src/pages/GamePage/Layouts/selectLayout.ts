@@ -15,6 +15,7 @@ export interface LayoutProps {
         tile: Tile,
         modifiers: TerritoryClickModifiers,
         nationSelectMode: boolean,
+        multiSelectMode: boolean,
     ) => void;
     activeCommand: string | null;
     setActiveCommand: (command: string | null) => void;
