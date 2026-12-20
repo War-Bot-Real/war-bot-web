@@ -6,7 +6,7 @@ import GameMap from "../../../components/GameMap/GameMap";
 import EntitySearch from "../../../components/EntitySearch/EntitySearch";
 import MapModeBar from "../../../components/MapModeBar/MapModeBar";
 import MapUpdatePopup from "../../../components/GameMap/MapUpdatePopup";
-import SelectionModeToggle from "../../../components/GameMap/SelectionModeToggle";
+import MapControls from "../../../components/GameMap/MapControls";
 
 import OutputPanel from "../../../components/OutputPanel/OutputPanel";
 import CommandPanel from "../../../components/CommandPanel/CommandPanel";
@@ -36,11 +36,14 @@ function MobileLandscape({
     resourceFilter,
     setResourceFilter,
     buildingFilter,
-    setBuildingFilter
+    setBuildingFilter,
+    nationSelectMode,
+    setNationSelectMode,
+    multiSelectMode,
+    setMultiSelectMode
 }: LayoutProps) {
     const [mapDimensions, setMapDimensions] = useState({ width: 847, height: 672 });
     const [mapPanelWidth, setMapPanelWidth] = useState(600);
-    const [nationSelectMode, setNationSelectMode] = useState(false);
 
     useEffect(() => {
         const updateMapPanelWidth = () => {
@@ -70,11 +73,14 @@ function MobileLandscape({
                 <div className="map-container">
                     {mapChanged && <MapUpdatePopup onUpdate={updateMap} />}
                     <div className="map" style={{ width: `${mapPanelWidth}px` }}>
-                        <button className="map-reload" onClick={updateMap}>⟳</button>
-
-                        <SelectionModeToggle
-                            nationMode={nationSelectMode}
-                            setNationMode={setNationSelectMode}
+                        <MapControls
+                            nationSelectMode={nationSelectMode}
+                            setNationSelectMode={setNationSelectMode}
+                            multiSelectMode={multiSelectMode}
+                            setMultiSelectMode={setMultiSelectMode}
+                            onReload={updateMap}
+                            onDeselectAll={() => setSelection(null)}
+                            onResetZoom={() => {}}
                         />
 
                         <GameMap

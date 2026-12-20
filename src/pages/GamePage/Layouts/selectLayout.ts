@@ -34,6 +34,10 @@ export interface LayoutProps {
     setResourceFilter: (resource: ResourceType | null) => void;
     buildingFilter: string | null;
     setBuildingFilter: (building: string | null) => void;
+    nationSelectMode: boolean;
+    setNationSelectMode: (value: boolean) => void;
+    multiSelectMode: boolean;
+    setMultiSelectMode: (value: boolean) => void;
 }
 
 export const LayoutConstants = {

@@ -138,6 +138,9 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         }
     };
 
+    const [nationSelectMode, setNationSelectMode] = useState(false);
+    const [multiSelectMode, setMultiSelectMode] = useState(false);
+
     const layoutProps = {
         selection,
         setSelection,
@@ -159,7 +162,11 @@ function GamePage({ onAccount, onAdmin, nation, messages, user }: GamePageProps)
         resourceFilter,
         setResourceFilter,
         buildingFilter,
-        setBuildingFilter
+        setBuildingFilter,
+        nationSelectMode,
+        setNationSelectMode,
+        multiSelectMode,
+        setMultiSelectMode
     };
 
     return (

@@ -10,7 +10,7 @@ import MapUpdatePopup from "../../../components/GameMap/MapUpdatePopup";
 import OutputPanel from "../../../components/OutputPanel/OutputPanel";
 import CommandPanel from "../../../components/CommandPanel/CommandPanel";
 import NotificationBar from "../../../components/NotificationBar/NotificationBar";
-import SelectionModeToggle from "../../../components/GameMap/SelectionModeToggle";
+import MapControls from "../../../components/GameMap/MapControls";
 import { commands } from "../../../commands/commands";
 import { LayoutConstants, type LayoutProps } from "./selectLayout";
 
@@ -36,11 +36,14 @@ function MobilePortrait({
     resourceFilter,
     setResourceFilter,
     buildingFilter,
-    setBuildingFilter
+    setBuildingFilter,
+    nationSelectMode,
+    setNationSelectMode,
+    multiSelectMode,
+    setMultiSelectMode
 }: LayoutProps) {
     const [mapDimensions, setMapDimensions] = useState({ width: 847, height: 672 });
     const [mapPanelWidth, setMapPanelWidth] = useState(600);
-    const [nationSelectMode, setNationSelectMode] = useState(false);
 
     useEffect(() => {
         const updateMapPanelWidth = () => {
@@ -78,11 +81,14 @@ function MobilePortrait({
                 <div className="map-container">
                     {mapChanged && <MapUpdatePopup onUpdate={updateMap} />}
 
-                    <button className="map-reload" onClick={updateMap}>⟳</button>
-
-                    <SelectionModeToggle
-                        nationMode={nationSelectMode}
-                        setNationMode={setNationSelectMode}
+                    <MapControls
+                        nationSelectMode={nationSelectMode}
+                        setNationSelectMode={setNationSelectMode}
+                        multiSelectMode={multiSelectMode}
+                        setMultiSelectMode={setMultiSelectMode}
+                        onReload={updateMap}
+                        onDeselectAll={() => setSelection(null)}
+                        onResetZoom={() => {}}
                     />
 
                     <GameMap
