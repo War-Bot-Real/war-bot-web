@@ -9,14 +9,16 @@ import GamePage from "./pages/GamePage/GamePage";
 import AccountPage from "./pages/AccountPage";
 import SignUpPage from "./pages/SignUpPage";
 import AdminPage from "./pages/AdminPage";
-import { me, getNation, getMessages } from "./api";
+import { me, getNation, getMessages, skipDiscordLinking } from "./api";
 import type { Nation } from "./types/Nation";
 import type { Message } from "./types/Messages";
 import type { Player } from "./types/Player";
+import LinkDiscordPage from "./pages/LinkDiscordPage";
 
 function App() {
     const [session, setSession] = useState<Session | null>(null);
     const [loading, setLoading] = useState(true);
+    const [userLoading, setUserLoading] = useState(true);
 
     const [nation, setNation] = useState<Nation | null>(null);
     const [messages, setMessages] = useState<Message[]>([]);
@@ -38,6 +40,7 @@ function App() {
                 setNation(null);
                 setMessages([]);
                 setUser(null);
+                setUserLoading(Boolean(nextAuthUserId));
             }
 
             setSession(nextSession);
@@ -68,6 +71,7 @@ function App() {
 
     useEffect(() => {
         if (!authUserId) {
+            setUserLoading(false);
             return;
         }
 
@@ -94,6 +98,10 @@ function App() {
                 if (!cancelled) {
                     console.error("Failed to load user:", error);
                 }
+            } finally {
+                if (!cancelled) {
+                    setUserLoading(false);
+                }
             }
         };
 
@@ -108,7 +116,7 @@ function App() {
         playUiSound("/click_default.wav");
     };
 
-    if (loading) return <p>Loading...</p>;
+    if (loading || (authUserId && userLoading)) return <p>Loading...</p>;
 
     return (
         <Routes>
@@ -117,20 +125,24 @@ function App() {
             <Route
                 path="/login"
                 element={authUserId
-                    ? <Navigate to="/home" replace />
+                    ? user
+                        ? <Navigate to="/home" replace />
+                        : <LoginPage onSignup={() => navigate("/signup")} />
                     : <LoginPage onSignup={() => navigate("/signup")} />}
             />
 
             <Route
                 path="/signup"
                 element={authUserId
-                    ? <Navigate to="/home" replace />
+                    ? user
+                        ? <Navigate to="/home" replace />
+                        : <SignUpPage onLogin={() => navigate("/login")} />
                     : <SignUpPage onLogin={() => navigate("/login")} />}
             />
 
             <Route
                 path="/home"
-                element={authUserId ?
+                element={user?.discord_id || user?.linking_skipped ?
                   <GamePage
                     onAccount={() => {
                         playClickSound();
@@ -143,7 +155,22 @@ function App() {
                     nation={nation}
                     messages={messages}
                     user={user}
-                  /> : <Navigate to="/login" replace />}
+                  />
+                  : user?.auth_user_id ? <Navigate to="/link-discord" replace />
+                  : <Navigate to="/login" replace />}
+            />
+
+            <Route
+                path="/link-discord"
+                element={authUserId
+                    ? <LinkDiscordPage
+                        onVerified={async () => setUser(await me())}
+                        onSkip={async() => {
+                            await skipDiscordLinking();
+                            setUser(await me());
+                        }}
+                    />
+                    : <Navigate to="/login" replace />}
             />
 
             <Route

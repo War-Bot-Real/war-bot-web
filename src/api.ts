@@ -137,6 +137,10 @@ export async function generateDiscordLink() {
     return fetchRequest("discord/link/generate", "POST");
 }
 
+export async function skipDiscordLinking() {
+  return fetchRequest("discord/link/skip", "PATCH")
+}
+
 export async function ally(nation: string) {
     return fetchRequest(`ally/${nation}`, "POST");
 }

@@ -7,4 +7,5 @@ export interface Player {
   admin: boolean,
   username: string,
   nation: Nation | null
+  linking_skipped: boolean
 }
