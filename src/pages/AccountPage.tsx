@@ -7,10 +7,11 @@ import Flag from "../components/Flag";
 
 type AccountPageProps = {
     onBack: () => void;
+    isGuest: boolean;
     user: Player | null;
 };
 
-function AccountPage({ onBack, user }: AccountPageProps) {
+function AccountPage({ onBack, isGuest, user }: AccountPageProps) {
     const [email, setEmail] = useState<string | null>(null);
     const [username, setUsernameValue] = useState(user?.username ?? "");
     const [editedUsername, setEditedUsername] = useState(user?.username ?? "");
@@ -24,26 +25,28 @@ function AccountPage({ onBack, user }: AccountPageProps) {
     const nation = user?.nation || null;
 
     useEffect(() => {
+        if (isGuest) {
+            return;
+        }
+
+        let cancelled = false;
+
         const loadUser = async () => {
             const {
                 data: { user },
             } = await supabase.auth.getUser();
 
-            if (user?.email) {
-                setEmail(user.email);
-            } else {
-                setEmail("Guest Account");
+            if (!cancelled) {
+                setEmail(user?.email ?? "");
             }
         };
 
-        loadUser();
-    }, []);
+        void loadUser();
 
-    useEffect(() => {
-        const currentUsername = user?.username ?? "";
-        setUsernameValue(currentUsername);
-        setEditedUsername(currentUsername);
-    }, [user?.username]);
+        return () => {
+            cancelled = true;
+        };
+    }, [isGuest]);
 
     const handleSaveUsername = async () => {
         const newUsername = editedUsername.trim();
@@ -96,13 +99,15 @@ function AccountPage({ onBack, user }: AccountPageProps) {
             <section className="account-info">
                 <div>
                     <strong>Email</strong>
-                    <p>{email ?? "Loading..."}</p>
+                    <p>{isGuest ? "Guest Account" : email ?? "Loading..."}</p>
                 </div>
 
                 <div className="username-card">
                     <strong>Username</strong>
 
-                    {user ? (
+                    {isGuest ? (
+                        <p>Guest Account</p>
+                    ) : user ? (
                         <>
                             <div className="username-edit">
                                 <input
@@ -128,7 +133,7 @@ function AccountPage({ onBack, user }: AccountPageProps) {
                             {usernameError && <p className="account-error">{usernameError}</p>}
                         </>
                     ) : (
-                        <p>Guest Account</p>
+                        <p>Loading...</p>
                     )}
                 </div>
 
@@ -143,57 +148,59 @@ function AccountPage({ onBack, user }: AccountPageProps) {
                     }
                 </div>
 
-                <div>
-                    <strong>Discord</strong>
+                {!isGuest && (
+                    <div>
+                        <strong>Discord</strong>
 
-                    {!discordCode && !user?.discord_id ? (
-                        <>
-                            <p>Not connected</p>
+                        {!discordCode && !user?.discord_id ? (
+                            <>
+                                <p>Not connected</p>
 
-                            <button
-                                onClick={handleLinkDiscord}
-                                disabled={linkingDiscord}
-                            >
-                                {linkingDiscord
-                                    ? "Generating code..."
-                                    : "Link Discord"}
-                            </button>
+                                <button
+                                    onClick={handleLinkDiscord}
+                                    disabled={linkingDiscord}
+                                >
+                                    {linkingDiscord
+                                        ? "Generating code..."
+                                        : "Link Discord"}
+                                </button>
 
-                            {discordError && <p>{discordError}</p>}
-                        </>
-                    ) : user?.discord_id ? (
-                        <>
-                            <p>
-                                Discord account connected. Account ID:
-                                <br />
-                                <strong>{user.discord_id}</strong>
-                            </p>
-                        </>
-                    ) : (
-                        <>
-                            <p>
-                                Run this command in the War Bot Discord server:
-                            </p>
+                                {discordError && <p>{discordError}</p>}
+                            </>
+                        ) : user?.discord_id ? (
+                            <>
+                                <p>
+                                    Discord account connected. Account ID:
+                                    <br />
+                                    <strong>{user.discord_id}</strong>
+                                </p>
+                            </>
+                        ) : (
+                            <>
+                                <p>
+                                    Run this command in the War Bot Discord server:
+                                </p>
 
-                            <p>
-                                <strong>-link {discordCode}</strong>
-                            </p>
+                                <p>
+                                    <strong>-link {discordCode}</strong>
+                                </p>
 
-                            <p>
-                                This code expires at{" "}
-                                {new Date(discordExpiresAt!).toLocaleTimeString(
-                                    [],
-                                    {
-                                        hour: "numeric",
-                                        minute: "2-digit",
-                                        hour12: true,
-                                    }
-                                )}
-                                .
-                            </p>
-                        </>
-                    )}
-                </div>
+                                <p>
+                                    This code expires at{" "}
+                                    {new Date(discordExpiresAt!).toLocaleTimeString(
+                                        [],
+                                        {
+                                            hour: "numeric",
+                                            minute: "2-digit",
+                                            hour12: true,
+                                        }
+                                    )}
+                                    .
+                                </p>
+                            </>
+                        )}
+                    </div>
+                )}
             </section>
         </main>
     );

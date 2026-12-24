@@ -26,6 +26,7 @@ function App() {
 
     const navigate = useNavigate();
     const authUserId = session?.user.id ?? null;
+    const isGuest = session?.user.is_anonymous === true;
     const currentAuthUserId = useRef<string | null>(null);
 
     useEffect(() => {
@@ -70,8 +71,7 @@ function App() {
     }, []);
 
     useEffect(() => {
-        if (!authUserId) {
-            setUserLoading(false);
+        if (!authUserId || isGuest) {
             return;
         }
 
@@ -110,13 +110,13 @@ function App() {
         return () => {
             cancelled = true;
         };
-    }, [authUserId]);
+    }, [authUserId, isGuest]);
 
     const playClickSound = () => {
         playUiSound("/click_default.wav");
     };
 
-    if (loading || (authUserId && userLoading)) return <p>Loading...</p>;
+    if (loading || (authUserId && !isGuest && userLoading)) return <p>Loading...</p>;
 
     return (
         <Routes>
@@ -125,7 +125,7 @@ function App() {
             <Route
                 path="/login"
                 element={authUserId
-                    ? user
+                    ? isGuest || user
                         ? <Navigate to="/home" replace />
                         : <LoginPage onSignup={() => navigate("/signup")} />
                     : <LoginPage onSignup={() => navigate("/signup")} />}
@@ -134,7 +134,7 @@ function App() {
             <Route
                 path="/signup"
                 element={authUserId
-                    ? user
+                    ? isGuest || user
                         ? <Navigate to="/home" replace />
                         : <SignUpPage onLogin={() => navigate("/login")} />
                     : <SignUpPage onLogin={() => navigate("/login")} />}
@@ -142,7 +142,7 @@ function App() {
 
             <Route
                 path="/home"
-                element={user?.discord_id || user?.linking_skipped ?
+                element={isGuest || user?.discord_id || user?.linking_skipped ?
                   <GamePage
                     onAccount={() => {
                         playClickSound();
@@ -176,7 +176,7 @@ function App() {
             <Route
                 path="/account"
                 element={authUserId
-                    ? <AccountPage user={user} onBack={() => {
+                    ? <AccountPage isGuest={isGuest} user={user} onBack={() => {
                         playClickSound();
                         navigate("/home");
                     }} />
